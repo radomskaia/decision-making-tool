@@ -18,6 +18,17 @@
     "stylelint:fix": "stylelint \"**/*.css\" --fix",
     "prepare": "cd .. && husky install decision-making-tool/.husky"
   },
+  "lint-staged": {
+    "*": [
+      "prettier --write --ignore-unknown"
+    ],
+    "*.css": [
+      "stylelint --fix"
+    ],
+    "*.{js,mjs,ts,jsx,tsx}": [
+      "eslint --max-warnings 0"
+    ]
+  },
   "devDependencies": {
     "@commitlint/cli": "^17.4.4",
     "@commitlint/config-conventional": "^17.4.4",
