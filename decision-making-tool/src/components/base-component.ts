@@ -6,8 +6,6 @@ export default abstract class BaseComponent<
 > {
   protected readonly element: T;
 
-  protected readonly ICON_PATH = "/icons/sprite.svg#";
-
   constructor(options?: O) {
     this.element = this.createView(options);
   }
