@@ -4,9 +4,9 @@ export default abstract class BaseComponent<
   T extends HTMLElement = HTMLElement,
   O = void
 > {
-  protected readonly element: T;
+  protected element: T;
 
-  constructor(options?: O) {
+  protected constructor(options?: O) {
     this.element = this.createView(options);
   }
 
