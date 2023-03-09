@@ -1,5 +1,10 @@
 import Header from "@/components/header/header";
+import { Main } from "@/components/main/main";
 
-document.body.append(
-  new Header().addSoundButton("theme").addSoundButton("sound").getElement()
-);
+const { body } = document;
+const header = new Header()
+  .addSoundButton("theme")
+  .addSoundButton("sound")
+  .getElement();
+const main = new Main().getElement();
+body.append(header, main);
