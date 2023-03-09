@@ -9,7 +9,7 @@ import type { Button } from "@/components/button/button";
 // import utilitiesStyles from "@/styles/utilities.module.css";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
-  private readonly id: number;
+  private readonly id: string;
 
   private title: TitleInput;
 
@@ -43,7 +43,7 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
     });
   }
 
-  private addID(value?: number): number {
+  private addID(value?: string): string {
     const id = new IdElement(value);
     this.appendElement(id.getElement());
     return id.id;

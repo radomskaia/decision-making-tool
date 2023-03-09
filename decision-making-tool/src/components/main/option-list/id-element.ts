@@ -19,12 +19,12 @@ export default class IdElement extends BaseComponent<"div"> {
     IdElement.id = id;
   }
 
-  private _id: number;
+  private readonly _id: string;
 
-  constructor(value?: number) {
+  constructor(value?: string) {
     super();
-    this._id = value || IdElement.getId();
-    this.element.textContent = `#${this._id.toString()}`;
+    this._id = value || `#${IdElement.getId()}`;
+    this.element.textContent = this._id;
   }
 
   protected createView(): HTMLDivElement {
@@ -35,7 +35,7 @@ export default class IdElement extends BaseComponent<"div"> {
     });
   }
 
-  public get id(): number {
+  public get id(): string {
     return this._id;
   }
 }
