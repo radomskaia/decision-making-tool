@@ -1,9 +1,9 @@
-import { Button } from "@/components/button/button";
 import type { ButtonOptions } from "@/type";
 import styles from "@/components/button/button.module.css";
 import type SettingsAction from "@/components/settings-action";
+import IconButton from "@/components/button/icon-button";
 
-export default abstract class ButtonSettings extends Button {
+export default abstract class ButtonSettings extends IconButton {
   protected abstract pathOff: string;
 
   protected abstract pathOn: string;
@@ -25,7 +25,7 @@ export default abstract class ButtonSettings extends Button {
   }
 
   public addToggleListener(action: SettingsAction): void {
-    this.element.addEventListener("click", () => {
+    this.addListener(() => {
       action.toggle();
     });
   }

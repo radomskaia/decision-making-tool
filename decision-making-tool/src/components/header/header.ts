@@ -9,7 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const APP_NAME = "Decision Making Tool";
 
-export default class Header extends BaseComponent<HTMLElement> {
+export default class Header extends BaseComponent<"header"> {
   private readonly settingsButton = {
     sound: {
       button: SoundButton,
@@ -26,7 +26,7 @@ export default class Header extends BaseComponent<HTMLElement> {
   constructor() {
     super();
     this.buttonWrapper = this.createButtonWrapper();
-    this.element.append(this.buttonWrapper);
+    this.appendElement(this.buttonWrapper);
   }
 
   protected createView(): HTMLElement {
