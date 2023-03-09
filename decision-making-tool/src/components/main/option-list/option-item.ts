@@ -2,13 +2,13 @@ import BaseComponent from "@/components/base-component";
 import IdElement from "@/components/main/option-list/id-element";
 import TitleInput from "@/components/main/option-list/title-input";
 import WeightInput from "@/components/main/option-list/weight-input";
-import type { Callback, InputType, OptionsValue } from "@/type";
+import type { Callback, InputType, OptionItemValue } from "@/type";
 import TextButton from "@/components/button/text-button";
 import type { Button } from "@/components/button/button";
 
 // import utilitiesStyles from "@/styles/utilities.module.css";
 
-export default class OptionItem extends BaseComponent<"li", OptionsValue> {
+export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   private readonly id: number;
 
   private title: TitleInput;
@@ -17,7 +17,7 @@ export default class OptionItem extends BaseComponent<"li", OptionsValue> {
 
   private button: Button;
 
-  constructor(value?: OptionsValue) {
+  constructor(value?: OptionItemValue) {
     super();
     this.id = this.addID(value?.id);
     this.title = this.addTitleInput(value?.title);
@@ -25,7 +25,7 @@ export default class OptionItem extends BaseComponent<"li", OptionsValue> {
     this.button = this.addDeleteButton();
   }
 
-  public getValue(): OptionsValue {
+  public getValue(): OptionItemValue {
     return {
       id: this.id,
       title: this.title.value,
