@@ -1,6 +1,9 @@
-import type ButtonSettings from "@/components/button/button-settings";
-import SettingsAction from "@/components/settings-action";
-import { DARK_THEME_ATTRIBUTE, DARK_THEME_MEDIA_QUERY } from "@/constants";
+import type ButtonSettings from "@/components/buttons/settings/button-settings";
+import SettingsAction from "@/components/settings/settings-action";
+import {
+  DARK_THEME_ATTRIBUTE,
+  DARK_THEME_MEDIA_QUERY,
+} from "@/constants/constants";
 
 export class ThemeToggle extends SettingsAction {
   private mediaQueryList: MediaQueryList;

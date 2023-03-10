@@ -1,16 +1,16 @@
-import BaseComponent from "@/components/base-component";
-import IdElement from "@/components/main/option-list/id-element";
-import TitleInput from "@/components/main/option-list/title-input";
-import WeightInput from "@/components/main/option-list/weight-input";
 import type {
   Callback,
   CallbackEvent,
   InputType,
   OptionItemValue,
-} from "@/type";
-import TextButton from "@/components/button/text-button";
-import type { BaseButton } from "@/components/button/base-button";
-import { BUTTON_TEXT } from "@/constants";
+} from "@/types";
+import BaseComponent from "@/components/base-component";
+import IdElement from "@/components/options/id/id-element";
+import TitleInput from "@/components/options/input/title-input";
+import WeightInput from "@/components/options/input/weight-input";
+import TextButton from "@/components/buttons/text-button";
+import type BaseButton from "@/components/buttons/base/base-button";
+import { BUTTON_TEXT } from "@/constants/constants";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   private readonly id: string;

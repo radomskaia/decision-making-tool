@@ -1,6 +1,6 @@
-import type ButtonSettings from "@/components/button/button-settings";
-import SettingsAction from "@/components/settings-action";
-import { ERROR_MESSAGES } from "@/constants";
+import type ButtonSettings from "@/components/buttons/settings/button-settings";
+import SettingsAction from "@/components/settings/settings-action";
+import { ERROR_MESSAGES } from "@/constants/constants";
 
 export class AudioElement extends SettingsAction {
   private audio: HTMLAudioElement;

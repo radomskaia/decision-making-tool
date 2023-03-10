@@ -1,7 +1,7 @@
-import type { CallbackRouter, OptionItemValue } from "@/type";
-import { Main } from "@/components/main/main";
-import NotFound from "@/components/not-found";
-import { PAGE_PATH } from "@/constants";
+import type { CallbackRouter, OptionItemValue } from "src/types";
+import Home from "@/pages/home";
+import NotFound from "@/pages/not-found";
+import { PAGE_PATH } from "@/constants/constants";
 
 export default class Router {
   private static instance: Router | undefined;
@@ -35,7 +35,7 @@ export default class Router {
 
   public init(): void {
     this.add(PAGE_PATH.HOME, (): void => {
-      document.body.append(Main.getInstance().getElement());
+      document.body.append(Home.getInstance().getElement());
     });
     const notFound = NotFound.getInstance();
     notFound.addHomeButtonListener(() => {
@@ -52,7 +52,7 @@ export default class Router {
       "",
       `${this.baseUrl}${this.hashSymbol}${path}`
     );
-    Main.getInstance().getElement().remove();
+    Home.getInstance().getElement().remove();
 
     if (this.routers.has(path)) {
       NotFound.getInstance().getElement().remove();

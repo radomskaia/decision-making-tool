@@ -1,6 +1,6 @@
-import BaseModal from "@/components/modal/base-modal";
-import TextButton from "@/components/button/text-button";
-import { BUTTON_TEXT, ERROR_MESSAGES } from "@/constants";
+import BaseModal from "@/components/modal/base/base-modal";
+import TextButton from "@/components/buttons/text-button";
+import { BUTTON_TEXT, ERROR_MESSAGES } from "@/constants/constants";
 import utilitiesStyles from "@/styles/utilities.module.css";
 
 export default class ValidModal extends BaseModal {

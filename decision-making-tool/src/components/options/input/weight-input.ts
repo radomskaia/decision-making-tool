@@ -1,5 +1,5 @@
-import BaseInput from "@/components/main/option-list/base-input";
-import { PLACEHOLDER } from "@/constants";
+import BaseInput from "@/components/options/input/base-input";
+import { PLACEHOLDER } from "@/constants/constants";
 
 export default class WeightInput extends BaseInput {
   constructor(value?: string) {

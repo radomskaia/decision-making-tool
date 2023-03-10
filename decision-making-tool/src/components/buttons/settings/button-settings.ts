@@ -1,8 +1,8 @@
-import type { ButtonOptions } from "@/type";
-import styles from "@/components/button/button.module.css";
-import type SettingsAction from "@/components/settings-action";
-import IconButton from "@/components/button/icon-button";
-import { SVG_CONFIG } from "@/constants";
+import type { ButtonOptions } from "@/types";
+import styles from "@/components/buttons/base/button.module.css";
+import type SettingsAction from "@/components/settings/settings-action";
+import IconButton from "@/components/buttons/icon-button";
+import { SVG_CONFIG } from "@/constants/constants";
 
 export default abstract class ButtonSettings extends IconButton {
   protected abstract pathOff: string;

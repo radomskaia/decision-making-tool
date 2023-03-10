@@ -2,11 +2,11 @@ import { createDOMElement } from "@/utils";
 import utilitiesStyles from "@/styles/utilities.module.css";
 import styles from "@/components/header/header.module.css";
 import BaseComponent from "@/components/base-component";
-import SoundButton from "@/components/button/sound-button";
-import { AudioElement } from "@/components/audio";
-import ThemeButton from "@/components/button/theme-button";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { APP_NAME } from "@/constants";
+import SoundButton from "@/components/buttons/settings/sound-button";
+import { AudioElement } from "@/components/settings/audio";
+import ThemeButton from "@/components/buttons/settings/theme-button";
+import { ThemeToggle } from "@/components/settings/theme-toggle";
+import { APP_NAME } from "@/constants/constants";
 
 export default class Header extends BaseComponent<"header"> {
   private readonly settingsButton = {

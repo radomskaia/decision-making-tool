@@ -1,5 +1,5 @@
-import ButtonSettings from "@/components/button/button-settings";
-import { BUTTON_TITLE } from "@/constants";
+import ButtonSettings from "@/components/buttons/settings/button-settings";
+import { BUTTON_TITLE } from "@/constants/constants";
 
 export default class ThemeButton extends ButtonSettings {
   protected readonly pathOn: string;

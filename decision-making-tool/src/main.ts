@@ -1,6 +1,5 @@
 import Header from "@/components/header/header";
-import Router from "@/components/router";
-// import Router from "@/components/router";
+import Router from "@/services/router";
 
 const { body } = document;
 const header = new Header()

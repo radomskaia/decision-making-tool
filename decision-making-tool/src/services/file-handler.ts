@@ -1,6 +1,6 @@
-import type OptionList from "@/components/main/option-list/option-list";
-import Validator from "@/components/validator";
-import { ERROR_MESSAGES, FILE_CONFIG } from "@/constants";
+import type OptionList from "@/components/options/option-list/option-list";
+import Validator from "@/services/validator";
+import { ERROR_MESSAGES, FILE_CONFIG } from "@/constants/constants";
 
 export default class FileHandler {
   private static instance: FileHandler | undefined;

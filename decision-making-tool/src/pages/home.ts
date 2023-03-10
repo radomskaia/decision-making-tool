@@ -1,26 +1,26 @@
+import type { Callback } from "src/types";
 import BaseComponent from "@/components/base-component";
 import utilitiesStyles from "@/styles/utilities.module.css";
-import OptionList from "@/components/main/option-list/option-list";
-import TextButton from "@/components/button/text-button";
+import OptionList from "@/components/options/option-list/option-list";
+import TextButton from "@/components/buttons/text-button";
 import PasteModal from "@/components/modal/paste-modal";
-import type { Callback } from "@/type";
-import Router from "@/components/router";
-import FileHandler from "@/components/file-handler";
-import { BUTTON_TEXT, PAGE_PATH } from "@/constants";
+import Router from "@/services/router";
+import FileHandler from "@/services/file-handler";
+import { BUTTON_TEXT, PAGE_PATH } from "@/constants/constants";
 import ValidModal from "@/components/modal/valid-modal";
 
-export class Main extends BaseComponent<"main"> {
-  private static instance: Main | undefined;
+export default class Home extends BaseComponent<"main"> {
+  private static instance: Home | undefined;
 
   private constructor() {
     super();
   }
 
-  public static getInstance(): Main {
-    if (!Main.instance) {
-      Main.instance = new Main();
+  public static getInstance(): Home {
+    if (!Home.instance) {
+      Home.instance = new Home();
     }
-    return Main.instance;
+    return Home.instance;
   }
 
   protected createView(): HTMLElement {

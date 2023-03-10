@@ -1,4 +1,4 @@
-import type ButtonSettings from "@/components/button/button-settings";
+import type ButtonSettings from "@/components/buttons/settings/button-settings";
 
 export default abstract class SettingsAction {
   protected abstract isOff: boolean;

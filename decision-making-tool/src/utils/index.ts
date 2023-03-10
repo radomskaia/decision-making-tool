@@ -1,5 +1,5 @@
-import type { ElementOptions, TypeGuard } from "@/type";
-import { LS_PREFIX } from "@/constants";
+import type { ElementOptions, TypeGuard } from "src/types";
+import { LS_PREFIX } from "@/constants/constants";
 
 /**
  * Creates and returns a new DOM element with the specified properties.
