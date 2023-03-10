@@ -117,7 +117,7 @@ export default class OptionList extends BaseComponent<"ul"> {
     const weight =
       candidate.weight === "" ? candidate.weight : Number(candidate.weight);
 
-    if (typeof weight === "number" && Number.isNaN(weight) && weight <= 0) {
+    if (typeof weight === "number" && Number.isNaN(weight)) {
       return false;
     }
     const { title } = candidate;
