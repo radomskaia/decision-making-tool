@@ -1,4 +1,5 @@
 import ButtonSettings from "@/components/button/button-settings";
+import { BUTTON_TITLE } from "@/constants";
 
 export default class ThemeButton extends ButtonSettings {
   protected readonly pathOn: string;
@@ -9,7 +10,7 @@ export default class ThemeButton extends ButtonSettings {
 
   constructor() {
     const path = "#theme-light";
-    const title = "Change theme";
+    const title = BUTTON_TITLE.THEME;
     super({
       path,
       title,

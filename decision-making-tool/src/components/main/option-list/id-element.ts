@@ -1,14 +1,15 @@
 import BaseComponent from "@/components/base-component";
+import { BUTTON_TITLE, ID_PREFIX, INITIATION_ID } from "@/constants";
 
 export default class IdElement extends BaseComponent<"div"> {
-  protected static id = 0;
+  protected static id = INITIATION_ID;
 
   protected static incrementId(): void {
     IdElement.id++;
   }
 
   public static resetId(): void {
-    IdElement.id = 0;
+    IdElement.id = INITIATION_ID;
   }
 
   public static getId(): number {
@@ -23,7 +24,7 @@ export default class IdElement extends BaseComponent<"div"> {
 
   constructor(value?: string) {
     super();
-    this._id = value || `#${IdElement.getId()}`;
+    this._id = value || `${ID_PREFIX}${IdElement.getId()}`;
     this.element.textContent = this._id;
   }
 
@@ -31,7 +32,7 @@ export default class IdElement extends BaseComponent<"div"> {
     IdElement.incrementId();
     return this.createDOMElement({
       tagName: "div",
-      attributes: { title: "ID" },
+      attributes: { title: BUTTON_TITLE.ID },
     });
   }
 

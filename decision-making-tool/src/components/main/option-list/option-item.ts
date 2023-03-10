@@ -5,8 +5,7 @@ import WeightInput from "@/components/main/option-list/weight-input";
 import type { Callback, InputType, OptionItemValue } from "@/type";
 import TextButton from "@/components/button/text-button";
 import type { Button } from "@/components/button/button";
-
-// import utilitiesStyles from "@/styles/utilities.module.css";
+import { BUTTON_TEXT } from "@/constants";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   private readonly id: string;
@@ -62,7 +61,7 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   }
 
   private addDeleteButton(): Button {
-    const button = new TextButton("Delete");
+    const button = new TextButton(BUTTON_TEXT.DELETE);
     this.appendElement(button.getElement());
     return button;
   }

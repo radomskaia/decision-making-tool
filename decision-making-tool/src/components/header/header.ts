@@ -6,8 +6,7 @@ import SoundButton from "@/components/button/sound-button";
 import { AudioElement } from "@/components/audio";
 import ThemeButton from "@/components/button/theme-button";
 import { ThemeToggle } from "@/components/theme-toggle";
-
-const APP_NAME = "Decision Making Tool";
+import { APP_NAME } from "@/constants";
 
 export default class Header extends BaseComponent<"header"> {
   private readonly settingsButton = {

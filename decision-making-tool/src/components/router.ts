@@ -1,17 +1,20 @@
 import type { Callback } from "@/type";
 import { Main } from "@/components/main/main";
 import NotFound from "@/components/not-found";
+import { PAGE_PATH } from "@/constants";
 
 export default class Router {
   private static instance: Router | undefined;
-
-  private readonly DEFAULT_ROUTE = "/";
 
   private routers = new Map<string, Callback>();
 
   private currentPath = "";
 
-  private readonly baseUrl: string = globalThis.location.href.split("#")[0];
+  private readonly hashSymbol = "#";
+
+  private readonly baseUrl: string = globalThis.location.href.split(
+    this.hashSymbol
+  )[0];
 
   private constructor() {
     globalThis.addEventListener("hashchange", () => this.routerChange());
@@ -31,20 +34,24 @@ export default class Router {
   }
 
   public init(): void {
-    this.add(this.DEFAULT_ROUTE, (): void => {
+    this.add(PAGE_PATH.HOME, (): void => {
       document.body.append(Main.getInstance().getElement());
     });
     const notFound = NotFound.getInstance();
     notFound.addHomeButtonListener(() => {
-      this.navigateTo("/");
+      this.navigateTo(PAGE_PATH.HOME);
       notFound.getElement().remove();
     });
   }
 
   public navigateTo(path: string): void {
     this.currentPath = path;
-    globalThis.history.pushState(null, "", `#${path}`);
-    globalThis.history.replaceState(null, "", `${this.baseUrl}#${path}`);
+    globalThis.history.pushState(null, "", `${this.hashSymbol}${path}`);
+    globalThis.history.replaceState(
+      null,
+      "",
+      `${this.baseUrl}${this.hashSymbol}${path}`
+    );
     Main.getInstance().getElement().remove();
 
     if (this.routers.has(path)) {
@@ -56,13 +63,11 @@ export default class Router {
       }
     } else {
       document.body.append(NotFound.getInstance().getElement());
-      console.error("Not Found", path);
     }
   }
 
   private routerChange(): void {
-    const hash: string =
-      globalThis.location.hash.slice(1) || this.DEFAULT_ROUTE;
+    const hash: string = globalThis.location.hash.slice(1) || PAGE_PATH.HOME;
     if (hash === this.currentPath) {
       return;
     }

@@ -1,5 +1,6 @@
 import type ButtonSettings from "@/components/button/button-settings";
 import SettingsAction from "@/components/settings-action";
+import { DARK_THEME_ATTRIBUTE, DARK_THEME_MEDIA_QUERY } from "@/constants";
 
 export class ThemeToggle extends SettingsAction {
   private mediaQueryList: MediaQueryList;
@@ -8,7 +9,7 @@ export class ThemeToggle extends SettingsAction {
 
   constructor(themeButton: ButtonSettings) {
     super(themeButton);
-    this.mediaQueryList = globalThis.matchMedia("(prefers-color-scheme: dark)");
+    this.mediaQueryList = globalThis.matchMedia(DARK_THEME_MEDIA_QUERY);
     this.isOff = this.mediaQueryList.matches;
     this.changeTheme(this.isOff);
     this.mediaQueryList.addEventListener("change", (event) => {
@@ -18,7 +19,7 @@ export class ThemeToggle extends SettingsAction {
 
   public changeTheme(isDark: boolean): void {
     this.button.togglePath(isDark);
-    document.body.toggleAttribute("data-theme", isDark);
+    document.body.toggleAttribute(DARK_THEME_ATTRIBUTE, isDark);
   }
 
   public toggle(): void {
