@@ -5,12 +5,7 @@ import NotFound from "@/components/not-found";
 export default class Router {
   private static instance: Router | undefined;
 
-  public static getInstance(): Router {
-    if (!Router.instance) {
-      Router.instance = new Router();
-    }
-    return Router.instance;
-  }
+  private readonly DEFAULT_ROUTE = "/";
 
   private routers = new Map<string, Callback>();
 
@@ -24,12 +19,19 @@ export default class Router {
     this.routerChange();
   }
 
+  public static getInstance(): Router {
+    if (!Router.instance) {
+      Router.instance = new Router();
+    }
+    return Router.instance;
+  }
+
   public add(route: string, handler: Callback): void {
     this.routers.set(route, handler);
   }
 
   public init(): void {
-    this.add("/", (): void => {
+    this.add(this.DEFAULT_ROUTE, (): void => {
       document.body.append(Main.getInstance().getElement());
     });
     const notFound = NotFound.getInstance();
@@ -59,7 +61,8 @@ export default class Router {
   }
 
   private routerChange(): void {
-    const hash: string = globalThis.location.hash.slice(1) || "/";
+    const hash: string =
+      globalThis.location.hash.slice(1) || this.DEFAULT_ROUTE;
     if (hash === this.currentPath) {
       return;
     }
