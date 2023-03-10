@@ -1,4 +1,4 @@
-import { Modal } from "@/components/modal/modal";
+import BaseModal from "@/components/modal/base-modal";
 import TextButton from "@/components/button/text-button";
 import styles from "@/components/modal/modal.module.css";
 import utilitiesStyles from "@/styles/utilities.module.css";
@@ -13,7 +13,7 @@ import {
   TEXTAREA_ROWS,
 } from "@/constants";
 
-export default class PasteModal extends Modal {
+export default class PasteModal extends BaseModal {
   private static instance: PasteModal | undefined;
 
   private constructor(private readonly optionList: OptionList) {

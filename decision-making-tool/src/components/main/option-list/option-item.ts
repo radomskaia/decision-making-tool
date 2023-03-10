@@ -2,9 +2,14 @@ import BaseComponent from "@/components/base-component";
 import IdElement from "@/components/main/option-list/id-element";
 import TitleInput from "@/components/main/option-list/title-input";
 import WeightInput from "@/components/main/option-list/weight-input";
-import type { Callback, InputType, OptionItemValue } from "@/type";
+import type {
+  Callback,
+  CallbackEvent,
+  InputType,
+  OptionItemValue,
+} from "@/type";
 import TextButton from "@/components/button/text-button";
-import type { Button } from "@/components/button/button";
+import type { BaseButton } from "@/components/button/base-button";
 import { BUTTON_TEXT } from "@/constants";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
@@ -14,7 +19,7 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
 
   private weight: WeightInput;
 
-  private button: Button;
+  private button: BaseButton;
 
   constructor(value?: OptionItemValue) {
     super();
@@ -32,7 +37,10 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
     };
   }
 
-  public addListener(type: "button" | InputType, callback: Callback): void {
+  public addListener(
+    type: "button" | InputType,
+    callback: Callback | CallbackEvent
+  ): void {
     this[type].addListener(callback);
   }
 
@@ -60,7 +68,7 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
     return weight;
   }
 
-  private addDeleteButton(): Button {
+  private addDeleteButton(): BaseButton {
     const button = new TextButton(BUTTON_TEXT.DELETE);
     this.appendElement(button.getElement());
     return button;

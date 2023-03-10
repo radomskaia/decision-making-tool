@@ -1,4 +1,4 @@
-import type { Callback } from "@/type";
+import type { CallbackRouter, OptionItemValue } from "@/type";
 import { Main } from "@/components/main/main";
 import NotFound from "@/components/not-found";
 import { PAGE_PATH } from "@/constants";
@@ -6,7 +6,7 @@ import { PAGE_PATH } from "@/constants";
 export default class Router {
   private static instance: Router | undefined;
 
-  private routers = new Map<string, Callback>();
+  private routers = new Map<string, CallbackRouter>();
 
   private currentPath = "";
 
@@ -29,7 +29,7 @@ export default class Router {
     return Router.instance;
   }
 
-  public add(route: string, handler: Callback): void {
+  public add(route: string, handler: CallbackRouter): void {
     this.routers.set(route, handler);
   }
 
@@ -44,7 +44,7 @@ export default class Router {
     });
   }
 
-  public navigateTo(path: string): void {
+  public navigateTo(path: string, data?: OptionItemValue[]): void {
     this.currentPath = path;
     globalThis.history.pushState(null, "", `${this.hashSymbol}${path}`);
     globalThis.history.replaceState(
@@ -59,7 +59,7 @@ export default class Router {
       const handler = this.routers.get(path);
 
       if (handler) {
-        handler();
+        handler(data);
       }
     } else {
       document.body.append(NotFound.getInstance().getElement());
