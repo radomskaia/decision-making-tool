@@ -72,61 +72,6 @@ export default class OptionList extends BaseComponent<"ul"> {
     this.clearElement();
   }
 
-  public isOptionListValue(value: unknown): value is OptionListValue {
-    if (typeof value !== "object" || value === null) {
-      return false;
-    }
-    if (!("lastId" in value && "list" in value)) {
-      return false;
-    }
-    const candidate: { lastId?: unknown; list?: unknown } = value;
-    if (typeof candidate.lastId !== "number" || candidate.lastId < 0) {
-      return false;
-    }
-    if (!Array.isArray(candidate.list)) {
-      return false;
-    }
-    for (const option of candidate.list) {
-      if (!this.isOptionItemValue(option, candidate.lastId)) {
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-  private isOptionItemValue(
-    value: unknown,
-    lastId: number
-  ): value is OptionItemValue {
-    if (typeof value !== "object" || value === null) {
-      return false;
-    }
-    if (!("id" in value && "title" in value && "weight" in value)) {
-      return false;
-    }
-    const candidate: { id?: unknown; title?: unknown; weight?: unknown } =
-      value;
-    if (typeof candidate.id !== "string" || candidate.id[0] !== "#") {
-      return false;
-    }
-    const id = Number(candidate.id.slice(1));
-    if (Number.isNaN(id) || id < 0 || id > lastId) {
-      return false;
-    }
-    const weight =
-      candidate.weight === "" ? candidate.weight : Number(candidate.weight);
-
-    if (typeof weight === "number" && Number.isNaN(weight)) {
-      return false;
-    }
-    const { title } = candidate;
-    if (typeof title !== "string") {
-      return false;
-    }
-    return true;
-  }
-
   private getOptionIndex(id: string): number {
     const index = this.optionListValue.list.findIndex((item) => item.id === id);
     if (index === -1) {
