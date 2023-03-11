@@ -1,9 +1,8 @@
-import { createDOMElement } from "@/utils";
 import utilitiesStyles from "@/styles/utilities.module.css";
 import styles from "@/components/header/header.module.css";
 import BaseComponent from "@/components/base-component";
 import SoundButton from "@/components/buttons/settings/sound-button";
-import { AudioElement } from "@/components/settings/audio";
+import { AudioElement } from "@/components/settings/audio-element";
 import ThemeButton from "@/components/buttons/settings/theme-button";
 import { ThemeToggle } from "@/components/settings/theme-toggle";
 import { APP_NAME } from "@/constants/constants";
@@ -37,7 +36,7 @@ export default class Header extends BaseComponent<"header"> {
   }
 
   protected createView(): HTMLElement {
-    const header = createDOMElement({
+    const header = this.createDOMElement({
       tagName: "header",
       classList: [
         styles.header,
@@ -49,7 +48,7 @@ export default class Header extends BaseComponent<"header"> {
       ],
     });
 
-    const headerPrimary = createDOMElement({
+    const headerPrimary = this.createDOMElement({
       tagName: "h1",
       textContent: APP_NAME,
       classList: [styles.headerPrimary],
@@ -60,7 +59,7 @@ export default class Header extends BaseComponent<"header"> {
   }
 
   private createButtonWrapper(): HTMLDivElement {
-    return createDOMElement({
+    return this.createDOMElement({
       tagName: "div",
       classList: [
         utilitiesStyles.flex,

@@ -2,6 +2,8 @@ import type ButtonSettings from "@/components/buttons/settings/button-settings";
 import SettingsAction from "@/components/settings/settings-action";
 import { ERROR_MESSAGES } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
+import { StorageKeys } from "@/types";
+import Validator from "@/services/validator";
 
 export class AudioElement extends SettingsAction {
   protected isOff = false;
@@ -10,10 +12,10 @@ export class AudioElement extends SettingsAction {
 
   constructor(audioButton: ButtonSettings) {
     super(audioButton);
-    this.audio = this.creatAudio();
+    this.audio = new Audio("");
     this.init();
     window.addEventListener("beforeunload", () => {
-      LocalStorage.getInstance().saveToStorage("soundSettings", this.isOff);
+      LocalStorage.getInstance().save(StorageKeys.soundSettings, this.isOff);
     });
   }
 
@@ -37,20 +39,15 @@ export class AudioElement extends SettingsAction {
     this.button.togglePath(this.isOff);
   }
 
-  private creatAudio(): HTMLAudioElement {
-    const audio = new Audio("");
-    audio.load();
-    return audio;
-  }
-
   private init(): void {
-    const lsData = LocalStorage.getInstance().loadFromStorage(
-      "soundSettings",
-      (value): value is boolean => typeof value === "boolean"
+    const lsData = LocalStorage.getInstance().load(
+      StorageKeys.soundSettings,
+      Validator.isBoolean
     );
     if (lsData !== null) {
       this.isOff = lsData;
       this.changeSettings();
     }
+    this.audio.load();
   }
 }
