@@ -18,8 +18,6 @@ export default class Router {
 
   private constructor() {
     globalThis.addEventListener("hashchange", () => this.routerChange());
-    this.init();
-    this.routerChange();
   }
 
   public static getInstance(): Router {
@@ -42,6 +40,7 @@ export default class Router {
       this.navigateTo(PAGE_PATH.HOME);
       notFound.getElement().remove();
     });
+    this.routerChange();
   }
 
   public navigateTo(path: string, data?: OptionItemValue[]): void {
