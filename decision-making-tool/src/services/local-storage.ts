@@ -1,4 +1,4 @@
-import { ERROR_MESSAGES, LS_PREFIX } from "@/constants/constants";
+import { LS_PREFIX } from "@/constants/constants";
 import type { OptionListValue, TypeGuard, StorageKeys } from "@/types";
 
 export default class LocalStorage {
@@ -32,7 +32,7 @@ export default class LocalStorage {
       }
       return null;
     } catch {
-      throw new Error(ERROR_MESSAGES.INVALID_VALUE);
+      return null;
     }
   }
 }
