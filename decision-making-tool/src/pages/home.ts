@@ -8,6 +8,8 @@ import FileHandler from "@/services/file-handler";
 import { BUTTON_TEXT, PAGE_PATH } from "@/constants/constants";
 import ValidModal from "@/components/modal/valid-modal";
 import type { Callback } from "@/types";
+import { StorageKeys } from "@/types";
+import LocalStorage from "@/services/local-storage";
 
 export default class Home extends BaseComponent<"main"> {
   private static instance: Home | undefined;
@@ -41,6 +43,10 @@ export default class Home extends BaseComponent<"main"> {
       callback: (): void => {
         const data = this.optionList.filterOption();
         if (data) {
+          LocalStorage.getInstance().save(
+            StorageKeys.optionListValue,
+            this.optionList.getList()
+          );
           Router.getInstance().navigateTo(PAGE_PATH.DECISION_PICKER);
         } else {
           ValidModal.getInstance().showModal();
