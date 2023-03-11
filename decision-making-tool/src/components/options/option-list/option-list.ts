@@ -5,7 +5,7 @@ import styles from "@/components/options/option.module.css";
 import OptionItem from "@/components/options/option-item/option-item";
 import IdElement from "@/components/options/id/id-element";
 import {
-  ERROR_MESSAGES,
+  MESSAGES,
   ID_PREFIX,
   INITIATION_ID,
   MIN_POSITIVE_NUMBER,
@@ -65,7 +65,7 @@ export default class OptionList extends BaseComponent<"ul"> {
     for (const inputType of this.inputTypes) {
       optionItem.addListener(inputType, (event) => {
         if (!event) {
-          throw new Error(ERROR_MESSAGES.NOT_EVENT);
+          throw new Error(MESSAGES.NOT_EVENT);
         }
         this.inputHandler(inputType, id, event);
       });
@@ -132,7 +132,7 @@ export default class OptionList extends BaseComponent<"ul"> {
   private getOptionIndex(id: string): number {
     const index = this.optionListValue.list.findIndex((item) => item.id === id);
     if (index === NOT_FOUND_INDEX) {
-      throw new Error(ERROR_MESSAGES.ID_NOT_FOUND);
+      throw new Error(MESSAGES.ID_NOT_FOUND);
     }
     return index;
   }

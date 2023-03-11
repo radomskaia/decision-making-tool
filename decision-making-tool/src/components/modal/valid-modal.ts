@@ -1,6 +1,6 @@
 import BaseModal from "@/components/modal/base/base-modal";
 import TextButton from "@/components/buttons/text-button";
-import { BUTTON_TEXT, ERROR_MESSAGES } from "@/constants/constants";
+import { BUTTON_TEXT, MESSAGES } from "@/constants/constants";
 import utilitiesStyles from "@/styles/utilities.module.css";
 
 export default class ValidModal extends BaseModal {
@@ -31,7 +31,7 @@ export default class ValidModal extends BaseModal {
     });
     const text = this.createDOMElement({
       tagName: "pre",
-      textContent: ERROR_MESSAGES.VALIDATION,
+      textContent: MESSAGES.VALIDATION,
     });
 
     const cancelButton = new TextButton(BUTTON_TEXT.CLOSE, () => {
