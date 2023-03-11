@@ -6,9 +6,9 @@ import {
 } from "@/constants/constants";
 
 export class ThemeToggle extends SettingsAction {
-  private mediaQueryList: MediaQueryList;
-
   protected isOff: boolean;
+
+  private mediaQueryList: MediaQueryList;
 
   constructor(themeButton: ButtonSettings) {
     super(themeButton);

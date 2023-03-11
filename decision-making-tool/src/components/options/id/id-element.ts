@@ -4,8 +4,16 @@ import { BUTTON_TITLE, ID_PREFIX, INITIATION_ID } from "@/constants/constants";
 export default class IdElement extends BaseComponent<"div"> {
   protected static id = INITIATION_ID;
 
-  protected static incrementId(): void {
-    IdElement.id++;
+  private readonly _id: string;
+
+  constructor(value?: string) {
+    super();
+    this._id = value || `${ID_PREFIX}${IdElement.getId()}`;
+    this.element.textContent = this._id;
+  }
+
+  public get id(): string {
+    return this._id;
   }
 
   public static resetId(): void {
@@ -20,12 +28,8 @@ export default class IdElement extends BaseComponent<"div"> {
     IdElement.id = id;
   }
 
-  private readonly _id: string;
-
-  constructor(value?: string) {
-    super();
-    this._id = value || `${ID_PREFIX}${IdElement.getId()}`;
-    this.element.textContent = this._id;
+  protected static incrementId(): void {
+    IdElement.id++;
   }
 
   protected createView(): HTMLDivElement {
@@ -34,9 +38,5 @@ export default class IdElement extends BaseComponent<"div"> {
       tagName: "div",
       attributes: { title: BUTTON_TITLE.ID },
     });
-  }
-
-  public get id(): string {
-    return this._id;
   }
 }

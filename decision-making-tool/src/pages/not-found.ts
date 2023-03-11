@@ -6,6 +6,14 @@ import { BUTTON_TEXT, ERROR_MESSAGES } from "@/constants/constants";
 export default class NotFound extends BaseComponent<"div"> {
   private static instance: NotFound | undefined;
 
+  private homeButton: TextButton;
+
+  private constructor() {
+    super();
+    this.homeButton = new TextButton(BUTTON_TEXT.HOME);
+    this.appendElement(this.homeButton.getElement());
+  }
+
   public static getInstance(): NotFound {
     if (!NotFound.instance) {
       NotFound.instance = new NotFound();
@@ -13,12 +21,8 @@ export default class NotFound extends BaseComponent<"div"> {
     return NotFound.instance;
   }
 
-  private homeButton: TextButton;
-
-  private constructor() {
-    super();
-    this.homeButton = new TextButton(BUTTON_TEXT.HOME);
-    this.appendElement(this.homeButton.getElement());
+  public addHomeButtonListener(callback: () => void): void {
+    this.homeButton.addListener(callback);
   }
 
   protected createView(): HTMLElementTagNameMap["div"] {
@@ -32,9 +36,5 @@ export default class NotFound extends BaseComponent<"div"> {
         utilitiesStyles.center,
       ],
     });
-  }
-
-  public addHomeButtonListener(callback: () => void): void {
-    this.homeButton.addListener(callback);
   }
 }

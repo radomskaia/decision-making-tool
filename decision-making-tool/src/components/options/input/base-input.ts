@@ -9,17 +9,17 @@ export default class BaseInput extends BaseComponent<"input"> {
     }
   }
 
-  protected createView(): HTMLInputElement {
-    return this.createDOMElement({
-      tagName: "input",
-    });
-  }
-
   public get value(): string {
     return this.element.value;
   }
 
   public addListener(callback: Callback): void {
     this.element.addEventListener("change", callback);
+  }
+
+  protected createView(): HTMLInputElement {
+    return this.createDOMElement({
+      tagName: "input",
+    });
   }
 }

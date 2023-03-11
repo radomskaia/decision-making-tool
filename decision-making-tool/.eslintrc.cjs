@@ -52,6 +52,7 @@ module.exports = {
           'error',
           { assertionStyle: 'never' },
         ],
+        '@typescript-eslint/member-ordering': 'error',
         'no-console': ['warn', { allow: ['warn', 'error'] }],
       },
     },
