@@ -10,6 +10,8 @@ import {
   INITIATION_ID,
   MINIMUM_OPTIONS_COUNT,
 } from "@/constants/constants";
+import LocalStorage from "@/services/local-storage";
+import Validator from "@/services/validator";
 
 export default class OptionList extends BaseComponent<"ul"> {
   private optionListValue: OptionListValue = {
@@ -24,6 +26,15 @@ export default class OptionList extends BaseComponent<"ul"> {
     if (list) {
       this.optionListValue = list;
     }
+    window.addEventListener("beforeunload", () => {
+      if (document.activeElement instanceof HTMLInputElement) {
+        document.activeElement.blur();
+      }
+      LocalStorage.getInstance().saveToStorage(
+        "optionListValue",
+        this.optionListValue
+      );
+    });
   }
 
   protected createView(): HTMLElementTagNameMap["ul"] {
@@ -31,6 +42,19 @@ export default class OptionList extends BaseComponent<"ul"> {
       tagName: "ul",
       classList: [styles.optionsList],
     });
+  }
+
+  public init(): void {
+    const lsData = LocalStorage.getInstance().loadFromStorage(
+      "optionListValue",
+      (value): value is OptionListValue =>
+        Validator.getInstance().isOptionListValue(value)
+    );
+    if (lsData === null) {
+      this.addOption();
+    } else {
+      this.setList(lsData);
+    }
   }
 
   public addOption(optionsValue?: OptionItemValue): void {
