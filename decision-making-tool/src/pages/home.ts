@@ -10,6 +10,7 @@ import ValidModal from "@/components/modal/valid-modal";
 import type { Callback } from "@/types";
 import { StorageKeys } from "@/types";
 import LocalStorage from "@/services/local-storage";
+import Validator from "@/services/validator";
 
 export default class Home extends BaseComponent<"main"> {
   private static instance: Home | undefined;
@@ -41,12 +42,9 @@ export default class Home extends BaseComponent<"main"> {
     {
       text: BUTTON_TEXT.START,
       callback: (): void => {
-        const data = this.optionList.filterOption();
-        if (data) {
-          LocalStorage.getInstance().save(
-            StorageKeys.optionListValue,
-            this.optionList.getList()
-          );
+        const data = this.optionList.getList();
+        if (Validator.isOptionsCountValid(data)) {
+          LocalStorage.getInstance().save(StorageKeys.optionListValue, data);
           Router.getInstance().navigateTo(PAGE_PATH.DECISION_PICKER);
         } else {
           ValidModal.getInstance().showModal();

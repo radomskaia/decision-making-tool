@@ -12,10 +12,7 @@ import type { OptionItemValue, SectorData } from "@/types";
 import { StorageKeys } from "@/types";
 import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
-import {
-  MIN_POSITIVE_NUMBER,
-  MINIMUM_OPTIONS_COUNT,
-} from "@/constants/constants";
+import { MIN_POSITIVE_NUMBER } from "@/constants/constants";
 import type Canvas from "@/components/canvas/canvas";
 
 export default class Wheel {
@@ -60,10 +57,13 @@ export default class Wheel {
       StorageKeys.optionListValue,
       Validator.getInstance().isOptionListValue.bind(Validator.getInstance())
     );
-    const data = lsData?.list.filter(
-      (item) => item.title.trim() && Number(item.weight) > MIN_POSITIVE_NUMBER
+    if (!lsData) {
+      return;
+    }
+    const data = lsData.list.filter((element) =>
+      Validator.isValidOption(element)
     );
-    if (!data || data.length < MINIMUM_OPTIONS_COUNT) {
+    if (!Validator.hasMinimumOptions(data)) {
       return;
     }
     const sortedData = [...data].sort(() => Math.random() - HALF_OFFSET);
