@@ -13,7 +13,7 @@ import LocalStorage from "@/services/local-storage";
 import type { OptionItemValue } from "@/types";
 import { StorageKeys } from "@/types";
 import Validator from "@/services/validator";
-import { CIRCLE_RADIUS_BIG } from "@/constants/canvas-constants";
+// import { CIRCLE_RADIUS_BIG } from "@/constants/canvas-constants";
 
 export default class DecisionPicker extends BaseComponent<"main"> {
   private static instance: DecisionPicker | undefined;
@@ -37,7 +37,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
   }
 
   public drawCanvas(): this {
-    this.canvas.drawCircle(CIRCLE_RADIUS_BIG);
+    // this.canvas.drawCircle(CIRCLE_RADIUS_BIG);
     const weightSum = this.calculateWeightSum();
     this.canvas.drawSectors(weightSum, [...this.data]);
     return this;
@@ -54,7 +54,6 @@ export default class DecisionPicker extends BaseComponent<"main"> {
     if (!data || data.length < MINIMUM_OPTIONS_COUNT) {
       return null;
     }
-    console.log("getData", data);
     this.data = data;
     return data;
   }
