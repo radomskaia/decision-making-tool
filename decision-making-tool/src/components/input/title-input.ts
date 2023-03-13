@@ -1,4 +1,4 @@
-import BaseInput from "@/components/options/input/base-input";
+import BaseInput from "@/components/input/base-input";
 import { PLACEHOLDER } from "@/constants/constants";
 
 export default class TitleInput extends BaseInput {

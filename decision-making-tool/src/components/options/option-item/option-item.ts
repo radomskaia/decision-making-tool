@@ -6,8 +6,8 @@ import type {
 } from "@/types";
 import BaseComponent from "@/components/base-component";
 import IdElement from "@/components/options/id/id-element";
-import TitleInput from "@/components/options/input/title-input";
-import WeightInput from "@/components/options/input/weight-input";
+import TitleInput from "@/components/input/title-input";
+import WeightInput from "@/components/input/weight-input";
 import TextButton from "@/components/buttons/text-button";
 import type BaseButton from "@/components/buttons/base/base-button";
 import { BUTTON_TEXT } from "@/constants/constants";

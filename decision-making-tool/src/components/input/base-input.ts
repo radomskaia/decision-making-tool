@@ -1,4 +1,4 @@
-import type { Callback } from "src/types";
+import type { Callback } from "@/types";
 import BaseComponent from "@/components/base-component";
 
 export default class BaseInput extends BaseComponent<"input"> {
