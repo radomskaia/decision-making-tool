@@ -7,6 +7,7 @@ import Canvas from "@/components/canvas/canvas";
 import Wheel from "@/components/canvas/wheel";
 import DurationInput from "@/components/input/duration-input";
 import { DEFAULT_DURATION } from "@/constants/canvas-constants";
+import { AudioElement } from "@/components/settings/audio-element";
 
 export default class DecisionPicker extends BaseComponent<"main"> {
   private static instance: DecisionPicker | undefined;
@@ -61,7 +62,9 @@ export default class DecisionPicker extends BaseComponent<"main"> {
     );
     const startButton = new TextButton(BUTTON_TEXT.START, () => {
       if (this.wheel) {
-        this.wheel.animate();
+        AudioElement.getInstance().getButton().buttonDisabled(true);
+        startButton.buttonDisabled(true);
+        this.wheel.animate(startButton);
       }
     });
     this.appendElement(backButton.getElement(), startButton.getElement());

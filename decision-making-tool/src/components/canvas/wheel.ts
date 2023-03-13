@@ -20,6 +20,8 @@ import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
 import { ZERO } from "@/constants/constants";
 import type Canvas from "@/components/canvas/canvas";
+import { AudioElement } from "@/components/settings/audio-element";
+import type BaseButton from "@/components/buttons/base/base-button";
 
 export default class Wheel {
   private sectorData: SectorData[] = [];
@@ -84,7 +86,7 @@ export default class Wheel {
     return this.sectorData.length > ZERO;
   }
 
-  public animate(): void {
+  public animate(startButton: BaseButton): void {
     if (!this.startAnimation) {
       this.startAnimation = new Date();
     }
@@ -92,6 +94,7 @@ export default class Wheel {
     const elapsedTime = now.getTime() - this.startAnimation.getTime();
     if (elapsedTime > this.duration * MILLISECONDS_IN_SECOND) {
       this.endAnimation();
+      startButton.buttonDisabled(false);
       return;
     }
 
@@ -102,7 +105,7 @@ export default class Wheel {
       offsetAngle,
       this.updateCurrentSector.bind(this)
     );
-    requestAnimationFrame(() => this.animate());
+    requestAnimationFrame(() => this.animate(startButton));
   }
 
   private getAbsoluteProgressAnimation(elapsedTime: number): number {
@@ -120,6 +123,7 @@ export default class Wheel {
   }
 
   private endAnimation(): void {
+    AudioElement.getInstance().playAudio();
     this.startAnimation = null;
     const roundCount = Math.floor(this.startAngle / FULL_CIRCLE);
     this.turnsCount = MIN_TURNS_COUNT;
