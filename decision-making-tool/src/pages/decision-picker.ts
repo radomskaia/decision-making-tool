@@ -3,8 +3,8 @@ import utilitiesStyles from "@/styles/utilities.module.css";
 import { BUTTON_TEXT, PAGE_PATH } from "@/constants/constants";
 import TextButton from "@/components/buttons/text-button";
 import Router from "@/services/router";
-import Canvas from "@/components/canvas/canvas";
-import Wheel from "@/components/canvas/wheel";
+import Canvas from "@/components/wheel/canvas";
+import Wheel from "@/components/wheel/wheel";
 import DurationInput from "@/components/input/duration-input";
 import { DEFAULT_DURATION } from "@/constants/canvas-constants";
 import { AudioElement } from "@/components/settings/audio-element";
@@ -39,7 +39,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
   }
 
   public isRenderWheel(): boolean {
-    this.wheel = new Wheel(this.canvas, this.text);
+    this.wheel = new Wheel(this.canvas.drawSectors, this.text);
     return this.wheel.isSectorData();
   }
 
@@ -64,7 +64,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
       if (this.wheel) {
         AudioElement.getInstance().getButton().buttonDisabled(true);
         startButton.buttonDisabled(true);
-        this.wheel.animate(startButton);
+        this.wheel.animateWheel(startButton);
       }
     });
     this.appendElement(backButton.getElement(), startButton.getElement());
