@@ -10,8 +10,8 @@ import LocalStorage from "@/services/local-storage";
 import { AudioName, StorageKeys } from "@/types";
 import Validator from "@/services/validator";
 
-export class AudioElement extends SettingsAction {
-  private static instance: AudioElement | undefined;
+export default class AudioService extends SettingsAction {
+  private static instance: AudioService | undefined;
 
   protected isOff = false;
 
@@ -29,14 +29,14 @@ export class AudioElement extends SettingsAction {
     });
   }
 
-  public static getInstance(audioButton?: ButtonSettings): AudioElement {
-    if (!AudioElement.instance) {
+  public static getInstance(audioButton?: ButtonSettings): AudioService {
+    if (!AudioService.instance) {
       if (!audioButton) {
         throw new Error(MESSAGES.NOT_INITIALIZED);
       }
-      AudioElement.instance = new AudioElement(audioButton);
+      AudioService.instance = new AudioService(audioButton);
     }
-    return AudioElement.instance;
+    return AudioService.instance;
   }
 
   public updateSettings(): void {

@@ -2,20 +2,20 @@ import utilitiesStyles from "@/styles/utilities.module.css";
 import styles from "@/components/header/header.module.css";
 import BaseComponent from "@/components/base-component";
 import SoundButton from "@/components/buttons/settings/sound-button";
-import { AudioElement } from "@/components/settings/audio-element";
+import AudioService from "@/components/settings/audio-service";
 import ThemeButton from "@/components/buttons/settings/theme-button";
-import { ThemeToggle } from "@/components/settings/theme-toggle";
+import ThemeService from "@/components/settings/theme-service";
 import { APP_NAME } from "@/constants/constants";
 
 export default class Header extends BaseComponent<"header"> {
   private readonly settingsButton = {
     sound: {
       button: SoundButton,
-      action: AudioElement,
+      action: AudioService,
     },
     theme: {
       button: ThemeButton,
-      action: ThemeToggle,
+      action: ThemeService,
     },
   };
 

@@ -11,7 +11,7 @@ export default class BaseButton extends BaseComponent<"button", ButtonOptions> {
     }
   }
 
-  public buttonDisabled(isDisabled: boolean): void {
+  public disabledElement(isDisabled: boolean): void {
     this.element.disabled = isDisabled;
   }
 

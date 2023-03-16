@@ -12,20 +12,28 @@ import {
   MIN_CURSOR_ANGLE,
   MAX_CURSOR_ANGLE,
 } from "@/constants/canvas-constants";
-import type { DrawSectors, SectorData, UpdateSector } from "@/types";
+import type {
+  ToggleViewState,
+  DrawSectors,
+  SectorData,
+  UpdateSector,
+  WheelColors,
+} from "@/types";
 import { AudioName } from "@/types";
 import { ZERO } from "@/constants/constants";
-import { AudioElement } from "@/components/settings/audio-element";
-import type BaseButton from "@/components/buttons/base/base-button";
+import AudioService from "@/components/settings/audio-service";
 import {
   calculateAngle,
   calculateWeightSum,
   degreesToRadians,
   easeInOutQuad,
   getAbsoluteProgressAnimation,
-  randomColor,
+  getColorString,
+  getOppositeShade,
+  getRGB,
 } from "@/utilities/utilities";
 import FileHandler from "@/services/file-handler";
+import ThemeService from "@/components/settings/theme-service";
 
 export default class Wheel {
   private sectorData: SectorData[] = [];
@@ -40,7 +48,7 @@ export default class Wheel {
 
   private turnsCount = MIN_TURNS_COUNT;
 
-  private audio = AudioElement.getInstance();
+  private audio = AudioService.getInstance();
 
   private cursorAnimationDuration = MILLISECONDS_IN_SECOND;
 
@@ -52,14 +60,22 @@ export default class Wheel {
 
   private cursorAngle = ZERO;
 
+  private colors: WheelColors;
+
   constructor(
     private readonly drawSectors: DrawSectors,
     private titleSection: HTMLParagraphElement
   ) {
+    const themeToggle = ThemeService.getInstance();
+    themeToggle.addListener(this.changeWheelColors.bind(this));
+    this.colors = themeToggle.getColors();
     this.drawSectors = drawSectors;
     this.titleSection = titleSection;
     this.init();
-    this.drawSectors(this.sectorData);
+    this.drawSectors(this.sectorData, {
+      cursor: this.colors.cursor,
+      stroke: this.colors.stroke,
+    });
   }
 
   public setDuration(duration: number): void {
@@ -70,14 +86,14 @@ export default class Wheel {
     return this.sectorData.length > ZERO;
   }
 
-  public animateWheel(startButton: BaseButton): void {
+  public animateWheel(toggleViewState: ToggleViewState): void {
     const now = Date.now();
     if (!this.startAnimation) {
       this.startAnimation = now;
     }
     const elapsedTime = now - this.startAnimation;
     if (elapsedTime > this.duration && !this.isRotate) {
-      this.endWheelAnimation(startButton);
+      this.endWheelAnimation(toggleViewState);
       return;
     }
 
@@ -86,12 +102,33 @@ export default class Wheel {
     if (this.isRotate) {
       cursorAngle = this.animateCursor();
     }
+    this.drawSectors(
+      this.sectorData,
+      { cursor: this.colors.cursor, stroke: this.colors.stroke },
+      {
+        offset: offsetAngle,
+        updateSector: this.updateCurrentSector.bind(this),
+        angle: cursorAngle,
+      }
+    );
+    requestAnimationFrame(() => this.animateWheel(toggleViewState));
+  }
+
+  private changeWheelColors(colors: WheelColors): void {
+    this.colors = colors;
+    for (const sector of this.sectorData) {
+      const newRgbArray: number[] = [];
+      for (const color of sector.rgbArray) {
+        newRgbArray.push(getOppositeShade(color));
+      }
+      sector.rgbArray = newRgbArray;
+      sector.color = getColorString(newRgbArray);
+    }
+
     this.drawSectors(this.sectorData, {
-      offset: offsetAngle,
-      updateSector: this.updateCurrentSector.bind(this),
-      angle: cursorAngle,
+      cursor: this.colors.cursor,
+      stroke: this.colors.stroke,
     });
-    requestAnimationFrame(() => this.animateWheel(startButton));
   }
 
   private animateCursor(): number {
@@ -161,12 +198,12 @@ export default class Wheel {
     );
   }
 
-  private endWheelAnimation(startButton: BaseButton): void {
+  private endWheelAnimation(toggleViewState: ToggleViewState): void {
     this.audio.playAudio(AudioName.end);
     this.startAnimation = null;
     this.turnsCount = MIN_TURNS_COUNT;
-    startButton.buttonDisabled(false);
-    this.audio.getButton().buttonDisabled(false);
+    toggleViewState(true);
+    this.audio.getButton().disabledElement(false);
   }
 
   private init(): void {
@@ -178,11 +215,13 @@ export default class Wheel {
     let { startAngle } = this;
     for (const { weight, title } of data) {
       const angle = calculateAngle(weightSum, Number(weight));
-      const color = randomColor();
+      const rgbArray = getRGB(this.colors.thinner);
+      const color = getColorString(rgbArray);
       const sectorData: SectorData = {
         startAngle,
         angle,
         color,
+        rgbArray,
         title,
         isTitle: angle > MIN_ANGLE_FOR_TITLE,
       };
