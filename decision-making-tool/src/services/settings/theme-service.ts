@@ -1,5 +1,5 @@
 import type ButtonSettings from "@/components/buttons/settings/button-settings";
-import SettingsAction from "@/components/settings/settings-action";
+import SettingsAction from "@/services/settings/settings-action";
 import { MESSAGES, PAGE_PATH } from "@/constants/constants";
 import type { WheelColors } from "@/types";
 import Router from "@/services/router";

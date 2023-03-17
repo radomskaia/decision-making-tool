@@ -2,9 +2,9 @@ import utilitiesStyles from "@/styles/utilities.module.css";
 import styles from "@/components/header/header.module.css";
 import BaseComponent from "@/components/base-component";
 import SoundButton from "@/components/buttons/settings/sound-button";
-import AudioService from "@/components/settings/audio-service";
+import AudioService from "@/services/settings/audio-service";
 import ThemeButton from "@/components/buttons/settings/theme-button";
-import ThemeService from "@/components/settings/theme-service";
+import ThemeService from "@/services/settings/theme-service";
 import { APP_NAME } from "@/constants/constants";
 
 export default class Header extends BaseComponent<"header"> {
@@ -28,8 +28,10 @@ export default class Header extends BaseComponent<"header"> {
   }
 
   public addSoundButton(buttonName: keyof typeof this.settingsButton): this {
-    const button = new this.settingsButton[buttonName].button();
-    const action = this.settingsButton[buttonName].action.getInstance(button);
+    const { button: SettingsButton, action: settingsAction } =
+      this.settingsButton[buttonName];
+    const button = new SettingsButton();
+    const action = settingsAction.getInstance(button);
     button.addToggleListener(action);
     this.buttonWrapper.append(button.getElement());
     return this;

@@ -1,11 +1,13 @@
 import type ButtonSettings from "@/components/buttons/settings/button-settings";
-import SettingsAction from "@/components/settings/settings-action";
+import SettingsAction from "@/services/settings/settings-action";
 import { MESSAGES, ZERO } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
 import type { Callback } from "@/types";
 import { AudioName, StorageKeys } from "@/types";
 import Validator from "@/services/validator";
-import { AUDIO_PATH, END_SOUND_VOLUME } from "@/constants/audio-constants";
+import { END_SOUND_VOLUME } from "@/constants/audio-constants";
+import audioStrike from "@/shared/flint-strike.mp3";
+import audioEnd from "@/shared/end-sound.mp3";
 
 export default class AudioService extends SettingsAction {
   private static instance: AudioService | undefined;
@@ -13,8 +15,8 @@ export default class AudioService extends SettingsAction {
   protected isOff = false;
 
   private audioElements: Record<AudioName, HTMLAudioElement> = {
-    [AudioName.strike]: new Audio(AUDIO_PATH.STRIKE),
-    [AudioName.end]: new Audio(AUDIO_PATH.END),
+    [AudioName.strike]: new Audio(audioStrike),
+    [AudioName.end]: new Audio(audioEnd),
   };
 
   constructor(audioButton: ButtonSettings) {

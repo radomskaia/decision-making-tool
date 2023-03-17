@@ -5,7 +5,7 @@ import Router from "@/services/router";
 import Canvas from "@/components/wheel/canvas";
 import Wheel from "@/components/wheel/wheel";
 import DurationInput from "@/components/input/duration-input";
-import AudioService from "@/components/settings/audio-service";
+import AudioService from "@/services/settings/audio-service";
 import type BaseButton from "@/components/buttons/base/base-button";
 import type { ToggleViewState } from "@/types";
 import styles from "@/pages/decision-picker/decision-picker.module.css";

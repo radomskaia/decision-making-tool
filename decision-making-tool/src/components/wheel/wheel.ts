@@ -22,7 +22,7 @@ import {
   PAGE_PATH,
   ZERO,
 } from "@/constants/constants";
-import AudioService from "@/components/settings/audio-service";
+import AudioService from "@/services/settings/audio-service";
 import {
   calculateAngle,
   calculateWeightSum,
@@ -34,7 +34,7 @@ import {
   getRGB,
 } from "@/utilities/utilities";
 import FileHandler from "@/services/file-handler";
-import ThemeService from "@/components/settings/theme-service";
+import ThemeService from "@/services/settings/theme-service";
 import Router from "@/services/router";
 
 export default class Wheel {
