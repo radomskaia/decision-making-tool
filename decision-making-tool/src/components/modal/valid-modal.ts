@@ -3,6 +3,7 @@ import TextButton from "@/components/buttons/text-button";
 import { MESSAGES } from "@/constants/constants";
 import utilitiesStyles from "@/styles/utilities.module.css";
 import { BUTTON_TEXT } from "@/constants/buttons-constants";
+import styles from "@/components/modal/base/modal.module.css";
 
 export default class ValidModal extends BaseModal {
   private static instance: ValidModal | undefined;
@@ -31,7 +32,8 @@ export default class ValidModal extends BaseModal {
       ],
     });
     const text = this.createDOMElement({
-      tagName: "pre",
+      tagName: "p",
+      classList: [styles.validText],
       textContent: MESSAGES.VALIDATION,
     });
 
