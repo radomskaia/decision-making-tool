@@ -22,10 +22,6 @@ export default abstract class BaseComponent<
     this.element.replaceChildren();
   }
 
-  protected toggleClass(className: string, isAdd?: boolean): void {
-    this.element.classList.toggle(className, isAdd);
-  }
-
   protected createDOMElement<T extends keyof HTMLElementTagNameMap>({
     tagName,
     classList,
