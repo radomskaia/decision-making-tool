@@ -1,6 +1,6 @@
 import BaseComponent from "@/components/base-component";
 import utilitiesStyles from "@/styles/utilities.module.css";
-import { PAGE_PATH } from "@/constants/constants";
+import { MESSAGES, PAGE_PATH } from "@/constants/constants";
 import TextButton from "@/components/buttons/text-button";
 import Router from "@/services/router";
 import Canvas from "@/components/wheel/canvas";
@@ -34,7 +34,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
     this.canvas = new Canvas();
     this.text = this.createDOMElement({
       tagName: "p",
-      textContent: "Hello",
+      textContent: MESSAGES.INIT_WHEEL_TEXT,
     });
 
     this.appendElement(this.canvas.getElement(), this.text);

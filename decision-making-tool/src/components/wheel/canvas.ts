@@ -6,7 +6,13 @@ import type {
   DrawText,
   MainWheelColors,
 } from "@/types";
-import { DOUBLE, FIRST_INDEX, LAST_INDEX, ZERO } from "@/constants/constants";
+import {
+  DOUBLE,
+  FIRST_INDEX,
+  LAST_INDEX,
+  MESSAGES,
+  ZERO,
+} from "@/constants/constants";
 import { calculateTextCoordinates } from "@/utilities/utilities";
 
 export default class Canvas extends BaseComponent<"canvas"> {
@@ -54,7 +60,7 @@ export default class Canvas extends BaseComponent<"canvas"> {
   public getContext(): CanvasRenderingContext2D {
     const context = this.element.getContext("2d");
     if (!context) {
-      throw new Error("Failed to get context");
+      throw new Error(MESSAGES.CONTEXT_NOT_FOUND);
     }
     return context;
   }

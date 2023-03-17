@@ -10,6 +10,7 @@ import {
 import type { OptionItemValue, OptionListValue } from "@/types";
 import { StorageKeys } from "@/types";
 import LocalStorage from "@/services/local-storage";
+import { INPUT_TYPES } from "@/constants/input-constants";
 
 export default class FileHandler {
   private static instance: FileHandler | undefined;
@@ -35,7 +36,7 @@ export default class FileHandler {
 
   public loadJSON(optionList: OptionList): void {
     const input = document.createElement("input");
-    input.type = "file";
+    input.type = INPUT_TYPES.FILE;
     input.accept = this.config.EXTENSION;
 
     input.addEventListener("change", () => {
@@ -72,23 +73,22 @@ export default class FileHandler {
     const optionListValue: OptionListValue = {
       list: [],
     };
-    for (const line of splitValue) {
+    splitValue.forEach((line) => {
       const splitItem = line.split(this.separator.comma);
       const lastItem = splitItem.pop()?.trim();
       if (!lastItem || !Validator.isValidWeight(lastItem)) {
-        continue;
+        return;
       }
 
       const title = splitItem.join(this.separator.comma).trim();
       if (!title) {
-        continue;
+        return;
       }
-      const option = {
+      optionListValue.list.push({
         title,
         weight: lastItem,
-      };
-      optionListValue.list.push(option);
-    }
+      });
+    });
     if (!Validator.isPositiveNumber(optionListValue.list.length)) {
       return null;
     }
