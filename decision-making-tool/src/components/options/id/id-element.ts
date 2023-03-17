@@ -5,16 +5,19 @@ import { BUTTON_TITLE } from "@/constants/buttons-constants";
 export default class IdElement extends BaseComponent<"div"> {
   protected static id = INITIATION_ID;
 
-  private readonly _id: string;
+  private readonly idValue: string;
 
   constructor(value?: string) {
     super();
-    this._id = value || `${ID_PREFIX}${IdElement.getId()}`;
-    this.element.textContent = this._id;
+    if (!value) {
+      IdElement.incrementId();
+    }
+    this.idValue = value || `${ID_PREFIX}${IdElement.getId()}`;
+    this.element.textContent = this.idValue;
   }
 
   public get id(): string {
-    return this._id;
+    return this.idValue;
   }
 
   public static resetId(): void {
@@ -30,11 +33,10 @@ export default class IdElement extends BaseComponent<"div"> {
   }
 
   protected static incrementId(): void {
-    IdElement.id++;
+    IdElement.id += 1;
   }
 
   protected createView(): HTMLDivElement {
-    IdElement.incrementId();
     return this.createDOMElement({
       tagName: "div",
       attributes: { title: BUTTON_TITLE.ID },

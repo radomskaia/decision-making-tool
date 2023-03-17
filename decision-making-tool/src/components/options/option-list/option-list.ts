@@ -12,7 +12,7 @@ import {
 } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
-import { ID_PREFIX, INITIATION_ID } from "@/constants/options-constants";
+import { INITIATION_ID } from "@/constants/options-constants";
 
 export default class OptionList extends BaseComponent<"ul"> {
   private optionListValue: OptionListValue = {
@@ -53,8 +53,10 @@ export default class OptionList extends BaseComponent<"ul"> {
   public addOption(optionsValue?: OptionItemValue): void {
     const optionItem = new OptionItem(optionsValue);
     this.appendElement(optionItem.getElement());
-    const lastId = IdElement.getId();
-    const id = `${ID_PREFIX}${lastId}`;
+    const { id } = optionItem.getValue();
+    if (!id) {
+      throw new Error(MESSAGES.ID_NOT_FOUND);
+    }
 
     optionItem.addListener("button", () => {
       this.deleteOption(id, optionItem);
@@ -73,7 +75,7 @@ export default class OptionList extends BaseComponent<"ul"> {
       return;
     }
 
-    this.updateList(optionItem.getValue(), lastId);
+    this.updateList(optionItem.getValue(), IdElement.getId());
   }
 
   public getList(): OptionListValue {
@@ -84,6 +86,7 @@ export default class OptionList extends BaseComponent<"ul"> {
     if (value.lastId) {
       this.reset();
       this.optionListValue = value;
+      IdElement.setId(value.lastId);
     }
 
     for (const option of value.list) {
@@ -130,6 +133,7 @@ export default class OptionList extends BaseComponent<"ul"> {
   private inputHandler(type: InputType, id: string, event: Event): void {
     const { list } = this.optionListValue;
     const index = this.getOptionIndex(id);
+
     if (event.target instanceof HTMLInputElement) {
       list[index][type] = event.target.value;
     }
