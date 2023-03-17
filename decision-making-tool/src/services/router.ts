@@ -85,8 +85,7 @@ export default class Router {
       this.isPopState = false;
       return;
     }
-    const { history } = globalThis;
-    history.pushState(null, EMPTY_STRING, `${SYMBOLS.hash}${path}`);
+    globalThis.location.hash = path;
   }
 
   private clearPage(): void {
