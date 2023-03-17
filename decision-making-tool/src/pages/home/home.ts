@@ -57,7 +57,6 @@ export default class Home extends BaseComponent<"main"> {
       callback: (): void => {
         const data = this.optionList.getList();
         if (Validator.isOptionsCountValid(data)) {
-          LocalStorage.getInstance().save(StorageKeys.optionListValue, data);
           Router.getInstance().navigateTo(PAGE_PATH.DECISION_PICKER);
         } else {
           ValidModal.getInstance().showModal();
@@ -84,6 +83,13 @@ export default class Home extends BaseComponent<"main"> {
       Home.instance = new Home();
     }
     return Home.instance;
+  }
+
+  public saveToLocalStorage(): void {
+    LocalStorage.getInstance().save(
+      StorageKeys.optionListValue,
+      this.optionList.getList()
+    );
   }
 
   protected createView(): HTMLElement {
