@@ -1,11 +1,6 @@
-import {
-  CIRCLE,
-  COLOR,
-  NORMALIZED_VALUE,
-  TEXT,
-} from "@/constants/wheel-constants";
+import { CIRCLE, COLOR, TEXT } from "@/constants/wheel-constants";
 import type { OptionItemValue } from "@/types";
-import { DOUBLE, HALF, SYMBOLS, ZERO } from "@/constants/constants";
+import { DOUBLE, HALF, ONE, SYMBOLS, ZERO } from "@/constants/constants";
 
 export function calculateTextCoordinates(
   startAngle: number,
@@ -63,12 +58,12 @@ export function calculateWeightSum(data: OptionItemValue[]): number {
 export function easeInOutQuad(x: number): number {
   return x < HALF
     ? DOUBLE * x * x
-    : NORMALIZED_VALUE - (-DOUBLE * x + DOUBLE) ** DOUBLE / DOUBLE;
+    : ONE - (-DOUBLE * x + DOUBLE) ** DOUBLE / DOUBLE;
 }
 
 export function getAbsoluteProgressAnimation(
   elapsedTime: number,
   duration: number
 ): number {
-  return NORMALIZED_VALUE - elapsedTime / duration;
+  return ONE - elapsedTime / duration;
 }

@@ -2,6 +2,8 @@ import BaseInput from "@/components/input/base-input";
 import { DEFAULT_SETTINGS } from "@/constants/wheel-constants";
 import { SYMBOLS } from "@/constants/constants";
 import { DURATION_ID, INPUT_TYPES } from "@/constants/input-constants";
+import { ICON_PATH, SVG_CONFIG } from "@/constants/buttons-constants";
+import styles from "@/pages/decision-picker/decision-picker.module.css";
 
 export default class DurationInput extends BaseInput {
   private duration: number = DEFAULT_SETTINGS.DURATION;
@@ -12,6 +14,7 @@ export default class DurationInput extends BaseInput {
     super(value);
     this.element.type = INPUT_TYPES.NUMBER;
     this.element.min = this.duration.toString();
+    this.element.autofocus = true;
     this.element.addEventListener("beforeinput", (event) => {
       if (event.data === SYMBOLS.dash) {
         event.preventDefault();
@@ -24,13 +27,32 @@ export default class DurationInput extends BaseInput {
     this.element.disabled = isDisabled;
   }
 
-  public addLabel(label: string): HTMLLabelElement {
-    return this.createDOMElement({
+  public addLabel(label: string, classList?: string[]): HTMLLabelElement {
+    const labal = this.createDOMElement({
       tagName: "label",
-      textContent: label,
+      classList,
       attributes: {
         for: this.id,
+        title: label,
       },
     });
+
+    labal.append(this.createSVGIcon(ICON_PATH.ALARM));
+
+    return labal;
+  }
+
+  private createSVGIcon(path: string): SVGSVGElement {
+    const svg = document.createElementNS(SVG_CONFIG.NAMESPACE_SVG, "svg");
+    this.addAttributes({ role: "img" }, svg);
+    svg.classList.add(styles.icon);
+    const use = document.createElementNS(SVG_CONFIG.NAMESPACE_SVG, "use");
+    use.setAttributeNS(
+      SVG_CONFIG.NAMESPACE_XLINK,
+      SVG_CONFIG.QUALIFIED_NAME,
+      path
+    );
+    svg.append(use);
+    return svg;
   }
 }
