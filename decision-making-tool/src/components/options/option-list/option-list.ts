@@ -6,14 +6,13 @@ import OptionItem from "@/components/options/option-item/option-item";
 import IdElement from "@/components/options/id/id-element";
 import {
   MESSAGES,
-  ID_PREFIX,
-  INITIATION_ID,
   NOT_FOUND_INDEX,
   REMOVE_ONE_ITEM,
   ZERO,
 } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
+import { ID_PREFIX, INITIATION_ID } from "@/constants/options-constants";
 
 export default class OptionList extends BaseComponent<"ul"> {
   private optionListValue: OptionListValue = {

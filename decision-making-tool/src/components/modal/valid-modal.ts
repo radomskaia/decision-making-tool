@@ -1,7 +1,8 @@
 import BaseModal from "@/components/modal/base/base-modal";
 import TextButton from "@/components/buttons/text-button";
-import { BUTTON_TEXT, MESSAGES } from "@/constants/constants";
+import { MESSAGES } from "@/constants/constants";
 import utilitiesStyles from "@/styles/utilities.module.css";
+import { BUTTON_TEXT } from "@/constants/buttons-constants";
 
 export default class ValidModal extends BaseModal {
   private static instance: ValidModal | undefined;

@@ -1,16 +1,18 @@
 import BaseComponent from "@/components/base-component";
 import utilitiesStyles from "@/styles/utilities.module.css";
-import { BUTTON_TEXT, PAGE_PATH } from "@/constants/constants";
+import { PAGE_PATH } from "@/constants/constants";
 import TextButton from "@/components/buttons/text-button";
 import Router from "@/services/router";
 import Canvas from "@/components/wheel/canvas";
 import Wheel from "@/components/wheel/wheel";
 import DurationInput from "@/components/input/duration-input";
-import { DEFAULT_DURATION } from "@/constants/canvas-constants";
 import AudioService from "@/components/settings/audio-service";
 import type BaseButton from "@/components/buttons/base/base-button";
 import type { ToggleViewState } from "@/types";
 import styles from "@/pages/decision-picker/decision-picker.module.css";
+import { DEFAULT_SETTINGS } from "@/constants/wheel-constants";
+import { DURATION_ID } from "@/constants/input-constants";
+import { BUTTON_TEXT } from "@/constants/buttons-constants";
 
 export default class DecisionPicker extends BaseComponent<"main"> {
   private static instance: DecisionPicker | undefined;
@@ -90,10 +92,10 @@ export default class DecisionPicker extends BaseComponent<"main"> {
     const form = this.createDOMElement({
       tagName: "form",
     });
-    const input = new DurationInput(DEFAULT_DURATION.toString());
+    const input = new DurationInput(DEFAULT_SETTINGS.DURATION.toString());
     this.controllerElements.push(input);
     input.addListener(() => this.wheel?.setDuration(Number(input.value)));
-    form.append(input.addLabel("Duration"), input.getElement());
+    form.append(input.addLabel(DURATION_ID), input.getElement());
     this.appendElement(form);
     return form;
   }

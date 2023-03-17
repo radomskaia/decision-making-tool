@@ -1,17 +1,12 @@
 import {
-  DEFAULT_DURATION,
-  FULL_CIRCLE,
-  HALF,
-  INITIAL_DEGREE,
+  CIRCLE,
   MILLISECONDS_IN_SECOND,
-  MIN_ANGLE_FOR_TITLE,
-  MIN_TURNS_COUNT,
-  DOUBLE,
   NORMALIZED_VALUE,
   MAX_PERCENTAGE,
-  MIN_CURSOR_ANGLE,
-  MAX_CURSOR_ANGLE,
-} from "@/constants/canvas-constants";
+  CURSOR,
+  TEXT,
+  DEFAULT_SETTINGS,
+} from "@/constants/wheel-constants";
 import type {
   ToggleViewState,
   DrawSectors,
@@ -20,7 +15,7 @@ import type {
   WheelColors,
 } from "@/types";
 import { AudioName } from "@/types";
-import { ZERO } from "@/constants/constants";
+import { DOUBLE, HALF, ZERO } from "@/constants/constants";
 import AudioService from "@/components/settings/audio-service";
 import {
   calculateAngle,
@@ -38,15 +33,15 @@ import ThemeService from "@/components/settings/theme-service";
 export default class Wheel {
   private sectorData: SectorData[] = [];
 
-  private duration = DEFAULT_DURATION * MILLISECONDS_IN_SECOND;
+  private duration = DEFAULT_SETTINGS.DURATION * MILLISECONDS_IN_SECOND;
 
-  private startAngle = degreesToRadians(INITIAL_DEGREE);
+  private startAngle = degreesToRadians(CIRCLE.INITIAL_DEGREE);
 
   private currentTitle: string | null = null;
 
   private startAnimation: number | null = null;
 
-  private turnsCount = MIN_TURNS_COUNT;
+  private turnsCount = DEFAULT_SETTINGS.TURNS_COUNT;
 
   private audio = AudioService.getInstance();
 
@@ -54,7 +49,7 @@ export default class Wheel {
 
   private cursorAnimationStartTimestamp = ZERO;
 
-  private cursorBounceAngle = degreesToRadians(MIN_CURSOR_ANGLE);
+  private cursorBounceAngle = degreesToRadians(CURSOR.ANGLE.MIN);
 
   private isRotate = false;
 
@@ -164,12 +159,12 @@ export default class Wheel {
     const speedFactor = Math.max(ZERO, (maxSpeed - elapsedTime) / maxSpeed);
 
     return degreesToRadians(
-      MIN_CURSOR_ANGLE + speedFactor * (MAX_CURSOR_ANGLE - MIN_CURSOR_ANGLE)
+      CURSOR.ANGLE.MIN + speedFactor * (CURSOR.ANGLE.MAX - CURSOR.ANGLE.MIN)
     );
   }
 
   private updateCurrentSector: UpdateSector = (startAngle, angle, title) => {
-    const mainAngle = this.startAngle + FULL_CIRCLE;
+    const mainAngle = this.startAngle + CIRCLE.FULL_RADIAN;
     if (
       startAngle <= mainAngle &&
       startAngle >= mainAngle - angle &&
@@ -177,7 +172,8 @@ export default class Wheel {
     ) {
       if (this.isRotate) {
         this.cursorAngle -=
-          Math.floor(this.cursorAngle / FULL_CIRCLE) * FULL_CIRCLE;
+          Math.floor(this.cursorAngle / CIRCLE.FULL_RADIAN) *
+          CIRCLE.FULL_RADIAN;
       }
       this.isRotate = true;
       this.cursorAnimationStartTimestamp = Date.now();
@@ -191,8 +187,8 @@ export default class Wheel {
   private getOffsetAngle(elapsedTime: number): number {
     const progress = getAbsoluteProgressAnimation(elapsedTime, this.duration);
     return (
-      ((this.turnsCount * FULL_CIRCLE +
-        Math.floor(Math.random() * FULL_CIRCLE)) /
+      ((this.turnsCount * CIRCLE.FULL_RADIAN +
+        Math.floor(Math.random() * CIRCLE.FULL_RADIAN)) /
         MAX_PERCENTAGE) *
       easeInOutQuad(progress)
     );
@@ -201,7 +197,7 @@ export default class Wheel {
   private endWheelAnimation(toggleViewState: ToggleViewState): void {
     this.audio.playAudio(AudioName.end);
     this.startAnimation = null;
-    this.turnsCount = MIN_TURNS_COUNT;
+    this.turnsCount = DEFAULT_SETTINGS.TURNS_COUNT;
     toggleViewState(true);
     this.audio.getButton().disabledElement(false);
   }
@@ -223,7 +219,7 @@ export default class Wheel {
         color,
         rgbArray,
         title,
-        isTitle: angle > MIN_ANGLE_FOR_TITLE,
+        isTitle: angle > TEXT.MIN_ANGLE,
       };
       startAngle += angle;
       this.sectorData.push(sectorData);

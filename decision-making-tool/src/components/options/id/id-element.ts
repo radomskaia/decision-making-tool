@@ -1,5 +1,6 @@
 import BaseComponent from "@/components/base-component";
-import { BUTTON_TITLE, ID_PREFIX, INITIATION_ID } from "@/constants/constants";
+import { ID_PREFIX, INITIATION_ID } from "@/constants/options-constants";
+import { BUTTON_TITLE } from "@/constants/buttons-constants";
 
 export default class IdElement extends BaseComponent<"div"> {
   protected static id = INITIATION_ID;

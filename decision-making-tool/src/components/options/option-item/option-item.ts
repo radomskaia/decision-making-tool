@@ -10,7 +10,7 @@ import TitleInput from "@/components/input/title-input";
 import WeightInput from "@/components/input/weight-input";
 import TextButton from "@/components/buttons/text-button";
 import type BaseButton from "@/components/buttons/base/base-button";
-import { BUTTON_TEXT } from "@/constants/constants";
+import { BUTTON_TEXT } from "@/constants/buttons-constants";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   private readonly id: string;

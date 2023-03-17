@@ -1,13 +1,11 @@
 import type { OptionItemValue, OptionListValue } from "@/types";
+import { EMPTY_STRING, FIRST_INDEX, ZERO } from "@/constants/constants";
 import {
-  EMPTY_STRING,
-  FIRST_INDEX,
   ID_PREFIX,
-  ZERO,
-  MINIMUM_OPTIONS_COUNT,
+  OptionsConstants,
   OPTION_KEYS,
   OPTION_LIST_KEYS,
-} from "@/constants/constants";
+} from "@/constants/options-constants";
 
 export default class Validator {
   private static instance: Validator | undefined;
@@ -43,7 +41,7 @@ export default class Validator {
   }
 
   public static hasMinimumOptions(data: OptionItemValue[]): boolean {
-    return data.length >= MINIMUM_OPTIONS_COUNT;
+    return data.length >= OptionsConstants;
   }
 
   public static isOptionsCountValid(value: OptionListValue): boolean {
@@ -67,8 +65,8 @@ export default class Validator {
   }
 
   private static isEmptyOrStringifiedNumber(value: unknown): boolean {
-    value = value === EMPTY_STRING ? value : Number(value);
-    return !(Validator.isNumber(value) && Number.isNaN(value));
+    const normalized = value === EMPTY_STRING ? value : Number(value);
+    return !(Validator.isNumber(normalized) && Number.isNaN(normalized));
   }
 
   public isOptionListValue(value: unknown): value is OptionListValue {
@@ -81,13 +79,8 @@ export default class Validator {
     ) {
       return false;
     }
-    for (const option of value.list) {
-      if (!this.isOptionItemValue(option, value.lastId)) {
-        return false;
-      }
-    }
-
-    return true;
+    const { list, lastId } = value;
+    return list.every((option) => this.isOptionItemValue(option, lastId));
   }
 
   private isList(value: unknown): value is OptionListValue {

@@ -5,12 +5,13 @@ import TextButton from "@/components/buttons/text-button";
 import PasteModal from "@/components/modal/paste-modal";
 import Router from "@/services/router";
 import FileHandler from "@/services/file-handler";
-import { BUTTON_TEXT, PAGE_PATH } from "@/constants/constants";
+import { PAGE_PATH } from "@/constants/constants";
 import ValidModal from "@/components/modal/valid-modal";
 import type { Callback } from "@/types";
 import { StorageKeys } from "@/types";
 import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
+import { BUTTON_TEXT } from "@/constants/buttons-constants";
 
 export default class Home extends BaseComponent<"main"> {
   private static instance: Home | undefined;

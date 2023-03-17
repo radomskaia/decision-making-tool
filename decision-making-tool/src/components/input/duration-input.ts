@@ -1,17 +1,23 @@
 import BaseInput from "@/components/input/base-input";
-import { DEFAULT_DURATION } from "@/constants/canvas-constants";
+import { DEFAULT_SETTINGS } from "@/constants/wheel-constants";
+import { SYMBOLS } from "@/constants/constants";
+import { DURATION_ID, INPUT_TYPES } from "@/constants/input-constants";
 
 export default class DurationInput extends BaseInput {
+  private duration: number = DEFAULT_SETTINGS.DURATION;
+
+  private id: string = DURATION_ID;
+
   constructor(value?: string) {
     super(value);
-    this.element.type = "number";
-    this.element.min = DEFAULT_DURATION.toString();
+    this.element.type = INPUT_TYPES.NUMBER;
+    this.element.min = this.duration.toString();
     this.element.addEventListener("beforeinput", (event) => {
-      if (event.data === "-") {
+      if (event.data === SYMBOLS.dash) {
         event.preventDefault();
       }
     });
-    this.element.id = "duration";
+    this.element.id = this.id;
   }
 
   public disabledElement(isDisabled: boolean): void {
@@ -23,7 +29,7 @@ export default class DurationInput extends BaseInput {
       tagName: "label",
       textContent: label,
       attributes: {
-        for: "duration",
+        for: this.id,
       },
     });
   }

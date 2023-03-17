@@ -1,14 +1,10 @@
 import type ButtonSettings from "@/components/buttons/settings/button-settings";
 import SettingsAction from "@/components/settings/settings-action";
-import {
-  AUDIO_PATH,
-  END_SOUND_VOLUME,
-  MESSAGES,
-  ZERO,
-} from "@/constants/constants";
+import { MESSAGES, ZERO } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
 import { AudioName, StorageKeys } from "@/types";
 import Validator from "@/services/validator";
+import { AUDIO_PATH, END_SOUND_VOLUME } from "@/constants/audio-constants";
 
 export default class AudioService extends SettingsAction {
   private static instance: AudioService | undefined;

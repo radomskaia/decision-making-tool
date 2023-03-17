@@ -2,7 +2,7 @@ import styles from "./base/button.module.css";
 
 import type { ButtonOptions, CreateSVGIconOptions } from "src/types";
 import BaseButton from "@/components/buttons/base/base-button";
-import { SVG_CONFIG } from "@/constants/constants";
+import { ATTRIBUTES, SVG_CONFIG } from "@/constants/buttons-constants";
 
 export default class IconButton extends BaseButton {
   protected useSVGIcon: SVGUseElement | undefined;
@@ -20,7 +20,7 @@ export default class IconButton extends BaseButton {
         classList: [styles.iconButton],
         attributes: {
           title,
-          "aria-label": title,
+          [ATTRIBUTES.ariaLabel]: title,
         },
       });
       this.appendElement(img);

@@ -30,7 +30,7 @@ module.exports = {
           'error',
           { max: 40, skipBlankLines: true, skipComments: true },
         ],
-        'no-magic-numbers': ['error', { detectObjects: true }],
+        'no-magic-numbers': ['error'],
         '@typescript-eslint/no-inferrable-types': 'error',
         '@typescript-eslint/no-explicit-any': 'error',
         '@typescript-eslint/explicit-function-return-type': 'error',

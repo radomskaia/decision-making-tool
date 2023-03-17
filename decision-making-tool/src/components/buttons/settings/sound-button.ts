@@ -1,15 +1,15 @@
 import ButtonSettings from "@/components/buttons/settings/button-settings";
-import { BUTTON_TITLE } from "@/constants/constants";
+import { BUTTON_TITLE, ICON_PATH } from "@/constants/buttons-constants";
 
 export default class SoundButton extends ButtonSettings {
   protected readonly pathOn: string;
 
-  protected readonly pathOff = "#sound-off";
+  protected readonly pathOff = ICON_PATH.SOUND.OFF;
 
   protected readonly title: string;
 
   constructor() {
-    const path = "#sound-on";
+    const path = ICON_PATH.SOUND.ON;
     const title = BUTTON_TITLE.VOLUME;
     super({
       path,

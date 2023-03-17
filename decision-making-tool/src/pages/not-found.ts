@@ -1,8 +1,9 @@
 import BaseComponent from "@/components/base-component";
 import utilitiesStyles from "@/styles/utilities.module.css";
 import TextButton from "@/components/buttons/text-button";
-import { BUTTON_TEXT, MESSAGES, PAGE_PATH } from "@/constants/constants";
+import { MESSAGES, PAGE_PATH } from "@/constants/constants";
 import Router from "@/services/router";
+import { BUTTON_TEXT } from "@/constants/buttons-constants";
 
 export default class NotFound extends BaseComponent<"main"> {
   private static instance: NotFound | undefined;
