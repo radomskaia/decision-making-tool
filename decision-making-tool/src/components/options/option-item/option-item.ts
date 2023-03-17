@@ -8,9 +8,10 @@ import BaseComponent from "@/components/base-component";
 import IdElement from "@/components/options/id/id-element";
 import TitleInput from "@/components/input/title-input";
 import WeightInput from "@/components/input/weight-input";
-import TextButton from "@/components/buttons/text-button";
 import type BaseButton from "@/components/buttons/base/base-button";
-import { BUTTON_TEXT } from "@/constants/buttons-constants";
+import { BUTTON_TEXT, ICON_PATH } from "@/constants/buttons-constants";
+import IconButton from "@/components/buttons/icon-button";
+import styles from "@/components/options/option.module.css";
 
 export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   private readonly id: string;
@@ -37,6 +38,10 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
     };
   }
 
+  public focusInput(): void {
+    this.title.getElement().focus();
+  }
+
   public addListener(
     type: "button" | InputType,
     callback: Callback | CallbackEvent
@@ -47,6 +52,7 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
   protected createView(): HTMLElementTagNameMap["li"] {
     return this.createDOMElement({
       tagName: "li",
+      classList: [styles.optionItem],
     });
   }
 
@@ -58,18 +64,27 @@ export default class OptionItem extends BaseComponent<"li", OptionItemValue> {
 
   private addTitleInput(value?: string): TitleInput {
     const title = new TitleInput(value);
-    this.appendElement(title.getElement());
+    const titleElement = title.getElement();
+    titleElement.classList.add(styles.title);
+    this.appendElement(titleElement);
     return title;
   }
 
   private addWeightInput(value?: string): WeightInput {
     const weight = new WeightInput(value);
-    this.appendElement(weight.getElement());
+    const weightElement = weight.getElement();
+    weightElement.classList.add(styles.weight);
+    this.appendElement(weightElement);
     return weight;
   }
 
   private addDeleteButton(): BaseButton {
-    const button = new TextButton(BUTTON_TEXT.DELETE);
+    const button = new IconButton({
+      title: BUTTON_TEXT.DELETE,
+      path: ICON_PATH.DELETE,
+    });
+    button.getElement().classList.add(styles.button);
+    button.addClassSVG(styles.icon);
     this.appendElement(button.getElement());
     return button;
   }

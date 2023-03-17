@@ -9,7 +9,7 @@
     /* Module resolution */
     "moduleResolution": "node",
     "isolatedModules": true,
-     "resolveJsonModule": true,
+    "resolveJsonModule": true,
     "noEmit": true,
 
     /* Linting */

@@ -1,5 +1,5 @@
 import { PAGE_PATH } from "@/constants/constants";
-import Home from "@/pages/home";
+import Home from "@/pages/home/home";
 import DecisionPicker from "@/pages/decision-picker/decision-picker";
 import NotFound from "@/pages/not-found";
 import type { Route } from "@/types";
