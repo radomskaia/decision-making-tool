@@ -1,6 +1,6 @@
 export type Callback = () => void;
 export type CallbackEvent = (option?: Event) => void;
-export type ToggleViewState = (isEnd: boolean) => void;
+export type ToggleViewState = (isEnd: boolean, color: string) => void;
 
 export type TypeGuard<T> = (value: unknown) => value is T;
 
@@ -44,12 +44,17 @@ export enum StorageKeys {
   soundSettings = "soundSettings",
 }
 
+export interface Page {
+  getElement(): HTMLElement;
+  isRenderWheel?(): boolean;
+  focusInput?(): void;
+  saveToLocalStorage?(): void;
+}
+
 export interface Route {
   path: string;
   component: {
-    getInstance(): {
-      getElement(): HTMLElement;
-    };
+    getInstance(): Page;
   };
 }
 
@@ -65,7 +70,8 @@ export interface SectorData {
 export type UpdateSector = (
   startAngle: number,
   angle: number,
-  title: string
+  title: string,
+  color: string
 ) => void;
 
 export interface AnimationData {

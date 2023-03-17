@@ -15,7 +15,13 @@ import type {
   WheelColors,
 } from "@/types";
 import { AudioName } from "@/types";
-import { DOUBLE, HALF, ZERO } from "@/constants/constants";
+import {
+  DOUBLE,
+  EMPTY_STRING,
+  HALF,
+  PAGE_PATH,
+  ZERO,
+} from "@/constants/constants";
 import AudioService from "@/components/settings/audio-service";
 import {
   calculateAngle,
@@ -29,6 +35,7 @@ import {
 } from "@/utilities/utilities";
 import FileHandler from "@/services/file-handler";
 import ThemeService from "@/components/settings/theme-service";
+import Router from "@/services/router";
 
 export default class Wheel {
   private sectorData: SectorData[] = [];
@@ -38,6 +45,8 @@ export default class Wheel {
   private startAngle = degreesToRadians(CIRCLE.INITIAL_DEGREE);
 
   private currentTitle: string | null = null;
+
+  private currentTitleColor: string = EMPTY_STRING;
 
   private startAnimation: number | null = null;
 
@@ -59,7 +68,8 @@ export default class Wheel {
 
   constructor(
     private readonly drawSectors: DrawSectors,
-    private titleSection: HTMLParagraphElement
+    private titleSection: HTMLParagraphElement,
+    private toggleViewState: ToggleViewState
   ) {
     const themeToggle = ThemeService.getInstance();
     themeToggle.addListener(this.changeWheelColors.bind(this));
@@ -71,6 +81,7 @@ export default class Wheel {
       cursor: this.colors.cursor,
       stroke: this.colors.stroke,
     });
+    this.toggleViewState = toggleViewState;
   }
 
   public setDuration(duration: number): void {
@@ -81,14 +92,17 @@ export default class Wheel {
     return this.sectorData.length > ZERO;
   }
 
-  public animateWheel(toggleViewState: ToggleViewState): void {
+  public animateWheel(): void {
+    if (Router.getInstance().getCurrentRoute() !== PAGE_PATH.DECISION_PICKER) {
+      return;
+    }
     const now = Date.now();
     if (!this.startAnimation) {
       this.startAnimation = now;
     }
     const elapsedTime = now - this.startAnimation;
     if (elapsedTime > this.duration && !this.isRotate) {
-      this.endWheelAnimation(toggleViewState);
+      this.endWheelAnimation();
       return;
     }
 
@@ -106,7 +120,7 @@ export default class Wheel {
         angle: cursorAngle,
       }
     );
-    requestAnimationFrame(() => this.animateWheel(toggleViewState));
+    requestAnimationFrame(() => this.animateWheel());
   }
 
   private changeWheelColors(colors: WheelColors): void {
@@ -117,7 +131,12 @@ export default class Wheel {
         newRgbArray.push(getOppositeShade(color));
       }
       sector.rgbArray = newRgbArray;
-      sector.color = getColorString(newRgbArray);
+      const newColor = getColorString(newRgbArray);
+      if (this.currentTitleColor === sector.color) {
+        this.currentTitleColor = newColor;
+        this.toggleViewState(true, newColor);
+      }
+      sector.color = newColor;
     }
 
     this.drawSectors(this.sectorData, {
@@ -163,7 +182,12 @@ export default class Wheel {
     );
   }
 
-  private updateCurrentSector: UpdateSector = (startAngle, angle, title) => {
+  private updateCurrentSector: UpdateSector = (
+    startAngle,
+    angle,
+    title,
+    color
+  ) => {
     const mainAngle = this.startAngle + CIRCLE.FULL_RADIAN;
     if (
       startAngle <= mainAngle &&
@@ -180,6 +204,7 @@ export default class Wheel {
       this.audio.stopAudio(AudioName.strike);
       this.audio.playAudio(AudioName.strike);
       this.currentTitle = title;
+      this.currentTitleColor = color;
       this.titleSection.textContent = title;
     }
   };
@@ -194,12 +219,14 @@ export default class Wheel {
     );
   }
 
-  private endWheelAnimation(toggleViewState: ToggleViewState): void {
+  private endWheelAnimation(): void {
     this.audio.playAudio(AudioName.end);
     this.startAnimation = null;
     this.turnsCount = DEFAULT_SETTINGS.TURNS_COUNT;
-    toggleViewState(true);
-    this.audio.getButton().disabledElement(false);
+    this.toggleViewState(true, this.currentTitleColor);
+    this.audio.onEnded(AudioName.end, () => {
+      this.audio.getButton().disabledElement(false);
+    });
   }
 
   private init(): void {

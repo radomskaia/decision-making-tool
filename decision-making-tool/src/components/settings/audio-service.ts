@@ -2,6 +2,7 @@ import type ButtonSettings from "@/components/buttons/settings/button-settings";
 import SettingsAction from "@/components/settings/settings-action";
 import { MESSAGES, ZERO } from "@/constants/constants";
 import LocalStorage from "@/services/local-storage";
+import type { Callback } from "@/types";
 import { AudioName, StorageKeys } from "@/types";
 import Validator from "@/services/validator";
 import { AUDIO_PATH, END_SOUND_VOLUME } from "@/constants/audio-constants";
@@ -40,6 +41,12 @@ export default class AudioService extends SettingsAction {
       audio.muted = this.isOff;
     }
     this.button.togglePath(this.isOff);
+  }
+
+  public onEnded(name: AudioName, callback: Callback): void {
+    this.audioElements[name].addEventListener("ended", callback, {
+      once: true,
+    });
   }
 
   public playAudio(name: AudioName): void {
