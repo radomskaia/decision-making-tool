@@ -41,12 +41,9 @@ export function getOppositeShade(color: number): number {
 }
 
 export function getRGB(thinner: number): number[] {
-  const result: number[] = [];
-  const rgb = COLOR.TYPE;
-  for (let index = ZERO; index < rgb.length; index++) {
-    result.push(getColorValue(thinner));
-  }
-  return result;
+  return Array.from({ length: COLOR.TYPE.length }, () =>
+    getColorValue(thinner)
+  );
 }
 
 export function getColorString(rgbArray: number[]): string {
@@ -54,12 +51,10 @@ export function getColorString(rgbArray: number[]): string {
 }
 
 export function calculateWeightSum(data: OptionItemValue[]): number {
-  let accumulator = ZERO;
-  for (const item of data) {
-    const weight = Number(item.weight);
-    accumulator += weight;
-  }
-  return accumulator;
+  return data.reduce(
+    (accumulator, item) => accumulator + Number(item.weight),
+    ZERO
+  );
 }
 
 export function easeInOutQuad(x: number): number {
@@ -75,9 +70,12 @@ export function getAbsoluteProgressAnimation(
   return ONE - elapsedTime / duration;
 }
 
-export function debounce(callback: Callback, delay: number = DELAY_TIME) {
+export function debounce(
+  callback: Callback,
+  delay: number = DELAY_TIME
+): () => void {
   let timeoutID: ReturnType<typeof setTimeout>;
-  return function (): void {
+  return (): void => {
     clearTimeout(timeoutID);
     timeoutID = setTimeout(() => callback(), delay);
   };
@@ -86,4 +84,8 @@ export function debounce(callback: Callback, delay: number = DELAY_TIME) {
 export function checkBottom(): boolean {
   const scrollBottom = document.body.scrollHeight - window.innerHeight;
   return scrollBottom >= window.scrollY;
+}
+
+export function normalizeAngle(angle: number): number {
+  return (angle + CIRCLE.FULL_RADIAN) % CIRCLE.FULL_RADIAN;
 }

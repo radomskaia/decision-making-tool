@@ -32,6 +32,7 @@ import {
   getColorString,
   getOppositeShade,
   getRGB,
+  normalizeAngle,
 } from "@/utilities/utilities";
 import FileHandler from "@/services/file-handler";
 import ThemeService from "@/services/settings/theme-service";
@@ -121,28 +122,35 @@ export default class Wheel {
         angle: cursorAngle,
       }
     );
+    this.rotateSectors(offsetAngle);
     requestAnimationFrame(() => this.animateWheel());
   }
 
   private changeWheelColors(colors: WheelColors): void {
     this.colors = colors;
-    for (const sector of this.sectorData) {
-      const newRgbArray: number[] = [];
-      for (const color of sector.rgbArray) {
-        newRgbArray.push(getOppositeShade(color));
-      }
-      sector.rgbArray = newRgbArray;
-      const newColor = getColorString(newRgbArray);
+    this.sectorData = this.sectorData.map((sector) => {
+      const rgbArray = sector.rgbArray.map((color) => getOppositeShade(color));
+      const color = getColorString(rgbArray);
       if (!this.startAnimation && this.currentTitleColor === sector.color) {
-        this.currentTitleColor = newColor;
-        this.toggleViewState(true, newColor);
+        this.currentTitleColor = color;
+        this.toggleViewState(true, color);
       }
-      sector.color = newColor;
-    }
+      return { ...sector, rgbArray, color };
+    });
 
     this.drawSectors(this.sectorData, {
       cursor: this.colors.cursor,
       stroke: this.colors.stroke,
+    });
+  }
+
+  private rotateSectors(offset: number): void {
+    this.sectorData = this.sectorData.map((sector) => {
+      let startAngle = sector.startAngle + offset;
+      if (startAngle > CIRCLE.FULL_RADIAN) {
+        startAngle -= CIRCLE.FULL_RADIAN;
+      }
+      return { ...sector, startAngle };
     });
   }
 
@@ -187,10 +195,8 @@ export default class Wheel {
     title,
     color
   ) => {
-    const mainAngle = this.startAngle + CIRCLE.FULL_RADIAN;
     if (
-      startAngle <= mainAngle &&
-      startAngle >= mainAngle - angle &&
+      this.isAngleInCursorRange(startAngle, angle) &&
       (title !== this.currentTitle || color !== this.currentTitleColor)
     ) {
       if (this.isRotate) {
@@ -207,6 +213,17 @@ export default class Wheel {
       this.titleSection.textContent = title;
     }
   };
+
+  private isAngleInCursorRange(startAngle: number, angle: number): boolean {
+    const cursorAngle = normalizeAngle(this.startAngle);
+    const sectorStart = normalizeAngle(startAngle);
+    const sectorEnd = normalizeAngle(startAngle + angle);
+
+    if (sectorStart < sectorEnd) {
+      return cursorAngle >= sectorStart && cursorAngle <= sectorEnd;
+    }
+    return cursorAngle >= sectorStart || cursorAngle <= sectorEnd;
+  }
 
   private getOffsetAngle(elapsedTime: number): number {
     const progress = getAbsoluteProgressAnimation(elapsedTime, this.duration);
@@ -233,10 +250,11 @@ export default class Wheel {
     }
     const weightSum = calculateWeightSum(data);
     let { startAngle } = this;
-    for (const { weight, title } of data) {
+    data.forEach(({ weight, title }) => {
       const angle = calculateAngle(weightSum, Number(weight));
       const rgbArray = getRGB(this.colors.thinner);
       const color = getColorString(rgbArray);
+
       const sectorData: SectorData = {
         startAngle,
         angle,
@@ -247,6 +265,6 @@ export default class Wheel {
       };
       startAngle += angle;
       this.sectorData.push(sectorData);
-    }
+    });
   }
 }

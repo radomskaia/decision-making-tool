@@ -18,7 +18,6 @@ export default class Router {
 
   private constructor() {
     globalThis.addEventListener("hashchange", () => {
-      console.log("hashchange");
       this.routerChange();
     });
   }
