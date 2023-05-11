@@ -34,22 +34,22 @@ export default class Home extends BaseComponent<"main"> {
     {
       title: BUTTON_TEXT.CLEAR_LIST,
       path: ICON_PATH.CLEAR,
-      callback: () => this.optionList.reset(),
+      callback: (): void => this.optionList.reset(),
     },
     {
       title: BUTTON_TEXT.PASTE_LIST,
       path: ICON_PATH.PASTE,
-      callback: () => PasteModal.getInstance(this.optionList).showModal(),
+      callback: (): void => PasteModal.getInstance(this.optionList).showModal(),
     },
     {
       title: BUTTON_TEXT.SAVE_LIST,
       path: ICON_PATH.SAVE,
-      callback: () => FileHandler.getInstance().saveJSON(this.optionList),
+      callback: (): void => FileHandler.getInstance().saveJSON(this.optionList),
     },
     {
       title: BUTTON_TEXT.LOAD_LIST,
       path: ICON_PATH.LOAD,
-      callback: () => FileHandler.getInstance().loadJSON(this.optionList),
+      callback: (): void => FileHandler.getInstance().loadJSON(this.optionList),
     },
     {
       title: BUTTON_TEXT.START,
@@ -106,10 +106,10 @@ export default class Home extends BaseComponent<"main"> {
   }
 
   private addButtons(buttonWrapper: HTMLDivElement): void {
-    for (const { title, path, callback } of this.buttonsConfig) {
+    this.buttonsConfig.forEach(({ title, path, callback }) => {
       const button = new IconButton({ title, path: `${path}` }, callback);
       buttonWrapper.append(button.getElement());
-    }
+    });
   }
 
   private createButtonWrapper(): HTMLDivElement {
@@ -120,6 +120,7 @@ export default class Home extends BaseComponent<"main"> {
         utilitiesStyles.flex,
         utilitiesStyles.alignCenter,
         utilitiesStyles.justifyBetween,
+        utilitiesStyles.flexWrap,
       ],
     });
     this.addButtons(buttonWrapper);

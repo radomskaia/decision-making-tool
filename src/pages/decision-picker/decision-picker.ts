@@ -39,7 +39,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
       tagName: "p",
       textContent: MESSAGES.INIT_WHEEL_TEXT,
     });
-    this.controlsWrapper = this.createControllsWrapper();
+    this.controlsWrapper = this.createControlsWrapper();
     this.appendElement(
       this.controlsWrapper,
       this.text,
@@ -107,7 +107,7 @@ export default class DecisionPicker extends BaseComponent<"main"> {
     );
   }
 
-  private createControllsWrapper(): HTMLDivElement {
+  private createControlsWrapper(): HTMLDivElement {
     this.controlsWrapper = this.createDOMElement({
       tagName: "div",
       classList: [
@@ -122,9 +122,9 @@ export default class DecisionPicker extends BaseComponent<"main"> {
   }
 
   private toggleViewState: ToggleViewState = (isEnd, color) => {
-    for (const element of this.controllerElements) {
+    this.controllerElements.forEach((element) => {
       element.disabledElement(!isEnd);
-    }
+    });
     this.text.classList.toggle(styles.highlight, isEnd);
     this.text.style.backgroundColor = color;
   };

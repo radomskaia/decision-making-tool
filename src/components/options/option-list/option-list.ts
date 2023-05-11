@@ -13,6 +13,7 @@ import {
 import LocalStorage from "@/services/local-storage";
 import Validator from "@/services/validator";
 import { INITIATION_ID } from "@/constants/options-constants";
+import utilitiesStyles from "@/styles/utilities.module.css";
 
 export default class OptionList extends BaseComponent<"ul"> {
   private optionListValue: OptionListValue = {
@@ -63,14 +64,14 @@ export default class OptionList extends BaseComponent<"ul"> {
       this.deleteOption(id, optionItem);
     });
 
-    for (const inputType of this.inputTypes) {
+    this.inputTypes.forEach((inputType) => {
       optionItem.addListener(inputType, (event) => {
         if (!event) {
           throw new Error(MESSAGES.NOT_EVENT);
         }
         this.inputHandler(inputType, id, event);
       });
-    }
+    });
 
     if (optionsValue?.id) {
       return;
@@ -90,9 +91,9 @@ export default class OptionList extends BaseComponent<"ul"> {
       IdElement.setId(value.lastId);
     }
 
-    for (const option of value.list) {
+    value.list.forEach((option) => {
       this.addOption(option);
-    }
+    });
   }
 
   public reset(): void {
@@ -105,7 +106,13 @@ export default class OptionList extends BaseComponent<"ul"> {
   protected createView(): HTMLElementTagNameMap["ul"] {
     return this.createDOMElement({
       tagName: "ul",
-      classList: [styles.optionsList],
+      classList: [
+        styles.optionsList,
+        utilitiesStyles.flex,
+        utilitiesStyles.gap10,
+        utilitiesStyles.flexColumn,
+        utilitiesStyles.widthFull,
+      ],
     });
   }
 

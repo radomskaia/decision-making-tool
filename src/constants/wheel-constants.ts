@@ -1,7 +1,12 @@
 import { DOUBLE } from "@/constants/constants";
 
-export const CANVAS_SIZE = 512;
 const CIRCLE_PADDING = 25;
+const MAX_CANVAS_SIZE = 512;
+const CANVAS_BREAKPOINT = 528;
+export const CANVAS_SIZE =
+  window.innerWidth < CANVAS_BREAKPOINT
+    ? window.innerWidth - CIRCLE_PADDING
+    : MAX_CANVAS_SIZE;
 const CENTER = CANVAS_SIZE / DOUBLE;
 export const MILLISECONDS_IN_SECOND = 1000;
 export const MAX_PERCENTAGE = 100;
@@ -40,7 +45,7 @@ export const TEXT = {
   },
   ALIGN: "center",
   BASELINE: "middle",
-  MAX_WIDTH: 100,
+  MAX_WIDTH: CIRCLE.RADIUS.BIG / DOUBLE,
   MIN_ANGLE: 0.18,
   ELLIPSIS: "...",
 } as const;
