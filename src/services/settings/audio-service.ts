@@ -39,9 +39,9 @@ export default class AudioService extends SettingsAction {
   }
 
   public updateSettings(): void {
-    for (const audio of Object.values(this.audioElements)) {
-      audio.muted = this.isOff;
-    }
+    Object.values(AudioName).forEach((name) => {
+      this.audioElements[name].muted = this.isOff;
+    });
     this.button.togglePath(this.isOff);
   }
 
@@ -55,9 +55,16 @@ export default class AudioService extends SettingsAction {
     if (this.isOff) {
       return;
     }
+
+    if (name === AudioName.strike) {
+      const audio = new Audio(audioStrike);
+      audio.play().catch((err) => console.error(MESSAGES.PLAYBACK + name, err));
+      return;
+    }
+
     this.audioElements[name]
       .play()
-      .catch((error: Error) => console.error(MESSAGES.PLAYBACK + name, error));
+      .catch((err) => console.error(MESSAGES.PLAYBACK + name, err));
   }
 
   public stopAudio(name: AudioName): void {
@@ -86,8 +93,8 @@ export default class AudioService extends SettingsAction {
       this.isOff = lsData;
       this.updateSettings();
     }
-    for (const audio of Object.values(this.audioElements)) {
+    Object.values(this.audioElements).forEach((audio) => {
       audio.load();
-    }
+    });
   }
 }
