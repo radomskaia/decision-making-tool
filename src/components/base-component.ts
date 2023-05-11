@@ -1,4 +1,4 @@
-import type { ElementOptions } from "src/types";
+import type { ElementOptions } from "@/types";
 
 export default abstract class BaseComponent<
   T extends keyof HTMLElementTagNameMap,
@@ -22,12 +22,12 @@ export default abstract class BaseComponent<
     this.element.replaceChildren();
   }
 
-  protected createDOMElement<T extends keyof HTMLElementTagNameMap>({
+  protected createDOMElement<K extends keyof HTMLElementTagNameMap>({
     tagName,
     classList,
     textContent,
     attributes,
-  }: ElementOptions<T>): HTMLElementTagNameMap[T] {
+  }: ElementOptions<K>): HTMLElementTagNameMap[K] {
     const element = document.createElement(tagName);
     if (classList) {
       this.addClassList(classList, element);
@@ -43,23 +43,23 @@ export default abstract class BaseComponent<
   }
 
   protected addClassList(classList: string[], element?: Element): void {
-    element = element ?? this.element;
-    element.classList.add(...classList);
+    const target = element ?? this.element;
+    target.classList.add(...classList);
   }
 
   protected addAttributes(
     attributes: Record<string, string>,
     element?: Element
   ): void {
-    element = element ?? this.element;
-    for (const [key, value] of Object.entries(attributes)) {
-      element.setAttribute(key, value);
-    }
+    const target = element ?? this.element;
+    Object.entries(attributes).forEach(([key, value]) => {
+      target.setAttribute(key, value);
+    });
   }
 
   protected addTextContent(textContent: string, element: Element): void {
-    element = element ?? this.element;
-    element.textContent = textContent;
+    const target = element ?? this.element;
+    target.textContent = textContent;
   }
 
   protected abstract createView(options?: O): HTMLElementTagNameMap[T];

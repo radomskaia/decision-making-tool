@@ -1,4 +1,4 @@
-import type { Route } from "src/types";
+import type { Route } from "@/types";
 import {
   EMPTY_STRING,
   MESSAGES,
@@ -6,8 +6,6 @@ import {
   PAGE_PATH,
   SYMBOLS,
 } from "@/constants/constants";
-import DecisionPicker from "@/pages/decision-picker/decision-picker";
-import Home from "@/pages/home/home";
 
 export default class Router {
   private static instance: Router | undefined;
@@ -33,8 +31,7 @@ export default class Router {
     if (route.path !== PAGE_PATH.DECISION_PICKER) {
       return true;
     }
-    const decision = route.component.getInstance();
-    return decision instanceof DecisionPicker && decision.isRenderWheel();
+    return route.component.getInstance().isRenderWheel?.() ?? false;
   }
 
   public addRoutes(routes: Route[]): void {
@@ -51,10 +48,9 @@ export default class Router {
     }
     globalThis.location.hash = route.path;
     document.body.append(route.component.getInstance().getElement());
-    const instance = route.component.getInstance();
-    if (instance instanceof DecisionPicker) {
-      instance.focusInput();
-    } else if (instance instanceof Home) {
+    if (route.path === PAGE_PATH.DECISION_PICKER) {
+      route.component.getInstance().focusInput?.();
+    } else if (route.path === PAGE_PATH.HOME) {
       window.scrollTo(ONE, ONE);
     }
   }
@@ -64,19 +60,14 @@ export default class Router {
   }
 
   private findValidRoute(path: string): Route | undefined {
-    let route =
-      this.routes.find((route) => route.path === path) ||
-      this.routes.find((route) => route.path === PAGE_PATH.NOT_FOUND);
+    const findRoute = (routePath: string): Route | undefined =>
+      this.routes.find((item) => item.path === routePath);
+    const route = findRoute(path) || findRoute(PAGE_PATH.NOT_FOUND);
     if (path === PAGE_PATH.DECISION_PICKER) {
-      const homeComponent = this.routes
-        .find((route) => route.path === PAGE_PATH.HOME)
-        ?.component.getInstance();
-      if (homeComponent instanceof Home) {
-        homeComponent.saveToLocalStorage();
-      }
+      findRoute(PAGE_PATH.HOME)?.component.getInstance().saveToLocalStorage?.();
     }
     if (route && !Router.canNavigateToDecision(route)) {
-      route = this.routes?.find((route) => route.path === PAGE_PATH.HOME);
+      return findRoute(PAGE_PATH.HOME);
     }
 
     return route;
@@ -86,12 +77,12 @@ export default class Router {
     if (!this.routes) {
       throw new Error(MESSAGES.ROUTE_NOT_FOUND);
     }
-    for (const route of this.routes) {
+    this.routes.forEach((route) => {
       const element = route.component.getInstance().getElement();
       if (element.parentNode) {
         element.remove();
       }
-    }
+    });
   }
 
   private routerChange(): void {
